@@ -354,7 +354,8 @@ public final class FileReceiverServer {
                     + "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head>"
                     + "<body style=\"font-family:sans-serif;padding:24px\">"
                     + "<h3>Phone Drop</h3>"
-                    + "<p>Отсканируйте QR-код на экране магнитолы или введите адрес целиком, вместе с ?k=...<br>"
+                    + "<p>Maqnitolanın ekranındakı QR-kodu skan edin və ya ünvanı ?k=... hissəsi də daxil olmaqla tam şəkildə daxil edin.<br>"
+                    + "Отсканируйте QR-код на экране магнитолы или введите адрес целиком, вместе с ?k=...<br>"
                     + "Scan the QR code on the head unit or enter the full address including ?k=...</p>"
                     + "</body></html>";
 

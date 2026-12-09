@@ -93,27 +93,27 @@
       finSub: 'Все файлы на магнитоле. Эту вкладку можно закрыть.',
       again: 'Отправить ещё файлы',
       waTitle: 'Как отправить файл из WhatsApp',
-      wa: '<p><b>Android:</b> в чате нажмите на файл → «Поделиться» → «Сохранить как» (или любой файловый менеджер) → сохраните в «Загрузки». Потом нажмите «Выбрать файлы» здесь и найдите его в «Загрузках».</p>' +
-          '<p>Если файл уже скачан, он обычно лежит в: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (на Android 10 и более ранних: WhatsApp/Media/WhatsApp Documents). Отправленные вами файлы — в подпапке Sent.</p>' +
-          '<p><b>iPhone:</b> откройте файл в WhatsApp → «Поделиться» → «Сохранить в Файлы». Потом выберите его здесь из «Файлов».</p>'
+      wa: '<p>– Android: нажмите на файл → «Поделиться» → выберите файловый менеджер и сохраните файл в любую удобную папку.<br>' +
+          '– iPhone: сохраните файл через кнопку «Поделиться» в приложение «Файлы».<br>' +
+          'Затем здесь нажмите «Выбрать файлы» и найдите файл в папке, куда вы его сохранили.</p>'
     },
     az: {
       title: 'Faylları maqnitolaya göndərmək',
       dest: 'Fayllar bu qovluqda saxlanılır: ' + DEST,
       pick: 'Faylları seç',
       sending: 'Göndərilir…', done: 'Hazırdır', err: 'Xəta', neterr: 'Maqnitola ilə əlaqə yoxdur',
-      allOk: function (n) { return '✓ Bütün fayllar çatdı (' + n + ')'; },
-      allOkSub: 'Telefonu kənara qoya bilərsiniz. İndi maqnitolaya keçin.',
-      someBad: function (ok, n) { return n + ' fayldan ' + ok + ' çatdı'; },
+      allOk: function (n) { return '✓ Bütün fayllar maqnitolaya çatdı (' + n + ')'; },
+      allOkSub: 'Telefonu kənara qoya bilərsiniz. İndi maqnitolada davam edin.',
+      someBad: function (ok, n) { return 'Çatdı: ' + ok + ' / ' + n; },
       someBadSub: 'Bəzi fayllar çatmadı. Onları yenidən seçin.',
       close: 'Bağla',
       finBig: 'Hazırdır',
       finSub: 'Bütün fayllar maqnitoladadır. Bu səhifəni bağlaya bilərsiniz.',
-      again: 'Daha fayl göndər',
+      again: 'Daha çox fayl göndər',
       waTitle: 'WhatsApp-dan faylı necə göndərmək olar',
-      wa: '<p><b>Android:</b> çatda faylın üzərinə toxunun → «Paylaş» → «Fərqli saxla» (və ya istənilən fayl meneceri) seçin və faylı «Yükləmələr» qovluğunda saxlayın. Sonra burada «Faylları seç» düyməsinə basın və onu «Yükləmələr»-dən tapın.</p>' +
-          '<p>Fayl artıq endirilibsə, adətən burada yerləşir: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (Android 10 və daha əvvəlki versiyalarda: WhatsApp/Media/WhatsApp Documents). Sizin göndərdiyiniz fayllar Sent alt qovluğundadır.</p>' +
-          '<p><b>iPhone:</b> faylı WhatsApp-da açın → «Paylaş» → «Fayllara saxla». Sonra burada faylı «Fayllar» bölməsindən seçin.</p>'
+      wa: '<p>– Android: fayla toxunun → «Paylaşın» → fayl menecerini seçin və faylı istədiyiniz qovluqda saxlayın.<br>' +
+          '– iPhone: paylaşma düyməsi ilə faylı «Fayllar» tətbiqində saxlayın.<br>' +
+          'Sonra burada «Faylları seç» düyməsinə basın və faylı saxladığınız qovluqdan seçin.</p>'
     },
     en: {
       title: 'Send files to the head unit',
@@ -129,9 +129,9 @@
       finSub: 'All files are on the head unit. You can close this tab.',
       again: 'Send more files',
       waTitle: 'How to send a file from WhatsApp',
-      wa: '<p><b>Android:</b> tap the file in the chat → Share → Save as (or any file manager) → save it to Downloads. Then tap "Choose files" here and pick it from Downloads.</p>' +
-          '<p>If the file is already downloaded it is usually in: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (Android 10 and older: WhatsApp/Media/WhatsApp Documents). Files you sent yourself are in the Sent subfolder.</p>' +
-          '<p><b>iPhone:</b> open the file in WhatsApp → Share → Save to Files. Then pick it here from Files.</p>'
+      wa: '<p>– Android: tap the file → Share → choose a file manager and save the file to any folder you like.<br>' +
+          '– iPhone: use the Share button to save the file to the Files app.<br>' +
+          'Then tap "Choose files" here and pick the file from the folder where you saved it.</p>'
     }
   };
 

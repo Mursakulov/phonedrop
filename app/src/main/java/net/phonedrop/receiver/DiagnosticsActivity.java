@@ -62,7 +62,7 @@ public class DiagnosticsActivity extends Activity {
                 share();
             }
         }));
-        bar.addView(btn(T.t("В файл", "Fayla", "To file"), new View.OnClickListener() {
+        bar.addView(btn(T.t("Сохранить в файл", "Fayla saxla", "Save to file"), new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 saveToFile();
@@ -112,9 +112,9 @@ public class DiagnosticsActivity extends Activity {
             startActivity(Intent.createChooser(i, "Phone Drop"));
         } catch (Exception e) {
             AppLog.i("share failed: " + e);
-            Toast.makeText(this, T.t("Нет приложения для отправки. Используйте «Копировать» или «В файл».",
-                    "Göndərmək üçün tətbiq yoxdur. «Kopyala» və ya «Fayla» istifadə edin.",
-                    "No app to share with. Use Copy or To file."), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, T.t("Нет приложения для отправки. Используйте кнопки «Копировать» или «Сохранить в файл».",
+                    "Paylaşmaq üçün tətbiq yoxdur. «Kopyala» və ya «Fayla saxla» düyməsindən istifadə edin.",
+                    "No app available for sharing. Use Copy or Save to file."), Toast.LENGTH_LONG).show();
         }
     }
 
