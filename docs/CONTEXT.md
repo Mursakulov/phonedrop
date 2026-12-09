@@ -54,7 +54,7 @@ Ceyhun: по-русски, прямо, без воды; по одному шаг
 - AZ (утверждено): «Pasxalkanı tapdın. İndi bir də vicdanını tap — pulsuz olanı şəxsi mesajla satmağı dayandır.»
 - RU утверждено.
 Для HTTP-заголовка и метаданных PNG (только ASCII) — AZ транслит (утверждено): «Pasxalkani tapdin. Indi bir de vicdanini tap - pulsuz olani sexsi mesajla satmagi dayandir.»
-ОТКРЫТО: русский текст для этих двух мест.
+Русский транслит — НЕ использовать (решение Ceyhun). ОТКРЫТО: в этих двух местах только AZ-транслит или AZ-транслит + английский («You found the easter egg. Now find your conscience and stop selling free stuff via DM.»); «sexsi» или «shexsi».
 Места (решено: все семь; пользователь нигде не должен увидеть):
 1. Строка-константа рядом с подписью «Ceyhun Mursakulov» в коде (её ищут, чтобы стереть авторство).
 2. <meta-data> в AndroidManifest.xml (XML-комментарии при сборке вырезаются).
