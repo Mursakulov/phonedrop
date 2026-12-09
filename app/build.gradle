@@ -12,8 +12,8 @@ android {
         // targetSdk 28 on purpose: keeps the simple "legacy storage" behaviour on old head units
         // (Android 9) and still installs on current Android. Android 10+ uses MediaStore in code.
         targetSdk 28
-        versionCode 4
-        versionName '0.4'
+        versionCode 5
+        versionName '0.5'
     }
 
     // Release signing key comes from CI secrets (never stored in the repository).
@@ -32,6 +32,8 @@ android {
     buildTypes {
         release {
             minifyEnabled false
+            // keep PNG metadata (author text) intact
+            crunchPngs false
             if (ksPath) {
                 signingConfig signingConfigs.release
             }

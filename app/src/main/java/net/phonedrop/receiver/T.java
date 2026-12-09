@@ -4,7 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 
-/** Tiny three-language helper: 0 = Russian, 1 = Azerbaijani, 2 = English. */
+/** Tiny three-language helper: 0 = Russian, 1 = Azerbaijani, 2 = English. Switch order: AZ -> RU -> EN. */
 final class T {
     private static int lang = -1;
 
@@ -27,7 +27,7 @@ final class T {
 
     static synchronized void next(Context c) {
         init(c);
-        lang = (lang + 1) % 3;
+        lang = lang == 1 ? 0 : lang == 0 ? 2 : 1;
         c.getSharedPreferences("prefs", Context.MODE_PRIVATE).edit().putInt("lang", lang).apply();
     }
 

@@ -31,6 +31,9 @@ import java.util.List;
 
 public class MainActivity extends Activity implements Core.UiListener {
 
+    static final String PASXALKA_AZ = About.NOTE_AZ;
+    static final String PASXALKA_RU = About.NOTE_RU;
+
     private Core core;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private boolean resumed;
@@ -289,6 +292,13 @@ public class MainActivity extends Activity implements Core.UiListener {
             body.addView(right, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT));
         }
+        TextView footer = text(About.line(this), 12, false);
+        footer.setTextColor(Color.parseColor("#9aa3ab"));
+        footer.setGravity(Gravity.CENTER_HORIZONTAL);
+        footer.setPadding(0, dp(20), 0, dp(4));
+        page.addView(footer, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+
         setContentView(scroll);
         shownUrl = "\u0000";
     }

@@ -87,6 +87,7 @@ final class Core {
                 in.close();
                 pageBytes = bo.toString("UTF-8")
                         .replace("{{DEST}}", "Download/" + Storage.SUBDIR)
+                        .replace("{{ABOUT}}", About.line(app))
                         .getBytes("UTF-8");
             } catch (IOException e) {
                 AppLog.i("index.html not readable: " + e);

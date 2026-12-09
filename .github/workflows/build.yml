@@ -34,6 +34,16 @@ jobs:
           mkdir -p out
           cp app/build/outputs/apk/release/app-release.apk "out/PhoneDrop-v$VER.apk"
           "$ANDROID_HOME"/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/apksigner verify --print-certs "out/PhoneDrop-v$VER.apk" | grep -i "SHA-256"
+      - name: Check hidden author notes survived the build
+        run: |
+          A=$(ls out/*.apk)
+          check() { if eval "$2"; then echo "OK   $1"; else echo "MISS $1"; fi; }
+          check "icon PNG text"        "unzip -p $A res/*ic_launcher*.png 2>/dev/null | grep -aq 'vicdanini'"
+          check "assets file"          "unzip -l $A | grep -q 'assets/README_for_you.txt'"
+          check "code (dex)"           "unzip -p $A 'classes*.dex' | grep -aq 'vicdan'"
+          check "web page comment"     "unzip -p $A assets/index.html | grep -aq 'vicdan'"
+          check "manifest meta-data"   "unzip -p $A AndroidManifest.xml | tr -d '\\000' | grep -aq 'phonedrop.pasxalka'"
+          unzip -l $A | grep -i launcher || true
       - uses: actions/upload-artifact@v4
         with:
           name: PhoneDrop-apk

@@ -496,6 +496,9 @@ public final class FileReceiverServer {
                 + "Content-Type: " + contentType + "\r\n"
                 + "Content-Length: " + body.length + "\r\n"
                 + "Cache-Control: no-store\r\n"
+                + "X-Made-By: Ceyhun Mursakulov\r\n"
+                + "X-Pasxalka: Pasxalkani tapdin. Indi bir de vicdanini tap - pulsuz olani sexsi mesajla satmagi dayandir.\r\n"
+                + "X-Easter-Egg: You found the easter egg. Now find your conscience and stop selling free stuff via DM.\r\n"
                 + "Connection: close\r\n\r\n";
         out.write(head.getBytes("ISO-8859-1"));
         out.write(body);

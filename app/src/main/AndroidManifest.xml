@@ -16,6 +16,16 @@
         android:requestLegacyExternalStorage="true"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
+        <meta-data
+            android:name="phonedrop.author"
+            android:value="Ceyhun Mursakulov" />
+        <meta-data
+            android:name="phonedrop.pasxalka.az"
+            android:value="Pasxalkanı tapdın. İndi bir də vicdanını tap — pulsuz olanı şəxsi mesajla satmağı dayandır." />
+        <meta-data
+            android:name="phonedrop.pasxalka.ru"
+            android:value="Ты нашёл пасхалку. А теперь найди совесть и перестань продавать бесплатное через личку." />
+
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density"
