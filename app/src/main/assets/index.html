@@ -29,13 +29,33 @@
   .lang { margin-top: 22px; text-align: center; font-size: 14px; }
   .lang a { color: #1e88e5; text-decoration: none; margin: 0 8px; }
   .about { margin-top: 18px; text-align: center; font-size: 12px; color: #9aa3ab; }
+  .done { margin: 18px 0 0; padding: 18px 16px; border-radius: 12px; text-align: center; background: #e8f5e9; color: #1b5e20; }
+  .done.bad { background: #ffebee; color: #b71c1c; }
+  .done .big { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .done .sub { font-size: 15px; line-height: 1.4; margin-bottom: 14px; }
+  .done button { width: 100%; padding: 16px 12px; border: 0; border-radius: 12px; font-size: 18px; font-weight: 600;
+                 background: #2e7d32; color: #fff; cursor: pointer; }
+  .done.bad button { background: #c62828; }
+  #fin { text-align: center; padding-top: 60px; }
+  #fin .check { width: 96px; height: 96px; line-height: 96px; margin: 0 auto 20px; border-radius: 50%;
+                background: #2e7d32; color: #fff; font-size: 56px; }
+  #fin .big { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+  #fin .sub { font-size: 16px; color: #5b6670; line-height: 1.45; margin-bottom: 28px; }
+  #fin a { color: #1e88e5; font-size: 15px; text-decoration: none; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
+<div id="main">
   <h1 id="title"></h1>
   <p class="muted" id="dest"></p>
   <label class="btn"><span id="pickText"></span><input type="file" id="f" multiple></label>
+  <div id="done" class="done" hidden>
+    <div class="big" id="doneBig"></div>
+    <div class="sub" id="doneSub"></div>
+    <button type="button" id="closeBtn"></button>
+  </div>
   <div id="list"></div>
   <details>
     <summary id="waTitle"></summary>
@@ -48,6 +68,13 @@
   -->
   <p class="about">{{ABOUT}}</p>
 </div>
+<div id="fin" hidden>
+  <div class="check">&#10003;</div>
+  <div class="big" id="finBig"></div>
+  <div class="sub" id="finSub"></div>
+  <a href="#" id="again"></a>
+</div>
+</div>
 <script>
 (function () {
   var DEST = '{{DEST}}';
@@ -57,6 +84,14 @@
       dest: 'Файлы сохраняются в папку: ' + DEST,
       pick: 'Выбрать файлы',
       sending: 'Отправка…', done: 'Готово', err: 'Ошибка', neterr: 'Нет связи с магнитолой',
+      allOk: function (n) { return '✓ Все файлы дошли (' + n + ')'; },
+      allOkSub: 'Телефон можно отложить. Дальше — на магнитоле.',
+      someBad: function (ok, n) { return 'Дошло ' + ok + ' из ' + n; },
+      someBadSub: 'Часть файлов не дошла. Выберите их ещё раз.',
+      close: 'Закрыть',
+      finBig: 'Готово',
+      finSub: 'Все файлы на магнитоле. Эту вкладку можно закрыть.',
+      again: 'Отправить ещё файлы',
       waTitle: 'Как отправить файл из WhatsApp',
       wa: '<p><b>Android:</b> в чате нажмите на файл → «Поделиться» → «Сохранить как» (или любой файловый менеджер) → сохраните в «Загрузки». Потом нажмите «Выбрать файлы» здесь и найдите его в «Загрузках».</p>' +
           '<p>Если файл уже скачан, он обычно лежит в: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (на Android 10 и более ранних: WhatsApp/Media/WhatsApp Documents). Отправленные вами файлы — в подпапке Sent.</p>' +
@@ -67,6 +102,14 @@
       dest: 'Fayllar bu qovluqda saxlanılır: ' + DEST,
       pick: 'Faylları seç',
       sending: 'Göndərilir…', done: 'Hazırdır', err: 'Xəta', neterr: 'Maqnitola ilə əlaqə yoxdur',
+      allOk: function (n) { return '✓ Bütün fayllar çatdı (' + n + ')'; },
+      allOkSub: 'Telefonu kənara qoya bilərsiniz. İndi maqnitolaya keçin.',
+      someBad: function (ok, n) { return n + ' fayldan ' + ok + ' çatdı'; },
+      someBadSub: 'Bəzi fayllar çatmadı. Onları yenidən seçin.',
+      close: 'Bağla',
+      finBig: 'Hazırdır',
+      finSub: 'Bütün fayllar maqnitoladadır. Bu səhifəni bağlaya bilərsiniz.',
+      again: 'Daha fayl göndər',
       waTitle: 'WhatsApp-dan faylı necə göndərmək olar',
       wa: '<p><b>Android:</b> çatda faylın üzərinə toxunun → «Paylaş» → «Fərqli saxla» (və ya istənilən fayl meneceri) seçin və faylı «Yükləmələr» qovluğunda saxlayın. Sonra burada «Faylları seç» düyməsinə basın və onu «Yükləmələr»-dən tapın.</p>' +
           '<p>Fayl artıq endirilibsə, adətən burada yerləşir: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (Android 10 və daha əvvəlki versiyalarda: WhatsApp/Media/WhatsApp Documents). Sizin göndərdiyiniz fayllar Sent alt qovluğundadır.</p>' +
@@ -77,6 +120,14 @@
       dest: 'Files are saved to: ' + DEST,
       pick: 'Choose files',
       sending: 'Sending…', done: 'Done', err: 'Error', neterr: 'Cannot reach the head unit',
+      allOk: function (n) { return '✓ All files delivered (' + n + ')'; },
+      allOkSub: 'You can put the phone away. Continue on the head unit.',
+      someBad: function (ok, n) { return ok + ' of ' + n + ' delivered'; },
+      someBadSub: 'Some files did not arrive. Choose them again.',
+      close: 'Close',
+      finBig: 'Done',
+      finSub: 'All files are on the head unit. You can close this tab.',
+      again: 'Send more files',
       waTitle: 'How to send a file from WhatsApp',
       wa: '<p><b>Android:</b> tap the file in the chat → Share → Save as (or any file manager) → save it to Downloads. Then tap "Choose files" here and pick it from Downloads.</p>' +
           '<p>If the file is already downloaded it is usually in: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (Android 10 and older: WhatsApp/Media/WhatsApp Documents). Files you sent yourself are in the Sent subfolder.</p>' +
@@ -101,7 +152,43 @@
     $('pickText').textContent = T.pick;
     $('waTitle').textContent = T.waTitle;
     $('waBody').innerHTML = T.wa;
+    $('closeBtn').textContent = T.close;
+    $('finBig').textContent = T.finBig;
+    $('finSub').textContent = T.finSub;
+    $('again').textContent = T.again;
+    renderDone();
   }
+
+  // Result of the last finished batch: { ok, bad } or null while nothing finished / a new batch is running.
+  var batch = { ok: 0, bad: 0 }, result = null;
+
+  function renderDone() {
+    var box = $('done');
+    if (!result) { box.hidden = true; return; }
+    var T = D[lang], n = result.ok + result.bad;
+    box.className = result.bad ? 'done bad' : 'done';
+    $('doneBig').textContent = result.bad ? T.someBad(result.ok, n) : T.allOk(n);
+    $('doneSub').textContent = result.bad ? T.someBadSub : T.allOkSub;
+    box.hidden = false;
+  }
+
+  $('closeBtn').addEventListener('click', function () {
+    // Browsers only let a page close a tab it opened itself, so try, then show a final screen anyway.
+    try { window.close(); } catch (e) {}
+    $('main').hidden = true;
+    $('fin').hidden = false;
+    window.scrollTo(0, 0);
+  });
+
+  $('again').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    result = null;
+    renderDone();
+    list.innerHTML = '';
+    $('fin').hidden = true;
+    $('main').hidden = false;
+  });
+
   applyLang();
 
   var links = document.querySelectorAll('.lang a');
@@ -126,6 +213,10 @@
 
   $('f').addEventListener('change', function () {
     var files = this.files;
+    if (!files.length) return;
+    if (!busy && !queue.length) batch = { ok: 0, bad: 0 };
+    result = null;
+    renderDone();
     for (var i = 0; i < files.length; i++) add(files[i]);
     this.value = '';
     next();
@@ -142,7 +233,15 @@
   }
 
   function next() {
-    if (busy || !queue.length) return;
+    if (busy) return;
+    if (!queue.length) {
+      if (batch.ok + batch.bad > 0) {
+        result = batch;
+        renderDone();
+        $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
     busy = true;
     send(queue.shift(), function () { busy = false; next(); });
   }
@@ -167,15 +266,18 @@
         bar.style.width = '100%';
         row.className = 'row ok';
         st.textContent = D[lang].done;
+        batch.ok++;
       } else {
         var m = '';
         try { m = JSON.parse(xhr.responseText).error; } catch (e) {}
+        batch.bad++;
         row.className = 'row fail';
         st.textContent = D[lang].err + ': ' + (m || xhr.status);
       }
       cb();
     };
     xhr.onerror = function () {
+      batch.bad++;
       row.className = 'row fail';
       st.textContent = D[lang].neterr;
       cb();
