@@ -239,20 +239,20 @@ public class MainActivity extends Activity implements Core.UiListener {
         right.addView(text(T.t("Подсказки", "Məsləhətlər", "Tips"), 18, true));
         String[] hints = new String[]{
                 T.t("1. Полученные файлы сохраняются в папку «Загрузки» → «Phone» (Download/Phone).",
-                        "1. Qəbul edilən fayllar «Yükləmələr» → «Phone» (Download/Phone) qovluğuna saxlanılır.",
+                        "1. Qəbul edilən fayllar «Yükləmələr» → «Phone» (Download/Phone) qovluğunda saxlanılır.",
                         "1. Received files are saved to Downloads → Phone (Download/Phone)."),
                 T.t("2. Телефон и магнитола должны быть в одной сети: включите точку доступа на телефоне и подключите к ней магнитолу. Затем отсканируйте QR-код камерой телефона и выберите файлы на открывшейся странице.",
-                        "2. Telefon və maqnitola eyni şəbəkədə olmalıdır: telefonda hotspotu işə salın və maqnitolanı ona qoşun. Sonra QR kodu telefonun kamerası ilə skan edin və açılan səhifədə faylları seçin.",
+                        "2. Hər iki cihaz eyni şəbəkəyə qoşulmalıdır: telefonda hotspot-u aktivləşdirin və maqnitolanı həmin şəbəkəyə qoşun. Sonra QR-kodu telefonun kamerası ilə skan edin və açılan səhifədə faylları seçin.",
                         "2. Phone and head unit must be on the same network: turn on the phone's hotspot and connect the head unit to it. Then scan the QR code with the phone camera and pick files on the page that opens."),
-                T.t("3. Файл из WhatsApp (Android): в чате нажмите на файл → «Поделиться» → «Сохранить как» или файловый менеджер → сохраните в «Загрузки». Потом выберите его на странице. Скачанные файлы WhatsApp обычно лежат в Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (на Android 10 и старше: WhatsApp/Media/WhatsApp Documents).",
-                        "3. WhatsApp-dan fayl (Android): çatda fayla toxunun → «Paylaş» → «Fərqli saxla» və ya fayl meneceri → «Yükləmələr»ə saxlayın. Sonra səhifədə onu seçin. WhatsApp-dan endirilən fayllar adətən Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents qovluğunda olur (Android 10 və köhnədə: WhatsApp/Media/WhatsApp Documents).",
-                        "3. File from WhatsApp (Android): tap the file in the chat → Share → Save as or a file manager → save to Downloads. Then pick it on the page. Downloaded WhatsApp files are usually in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (Android 10 and older: WhatsApp/Media/WhatsApp Documents)."),
-                T.t("4. iPhone: откройте файл в WhatsApp → «Поделиться» → «Сохранить в Файлы». Потом выберите его на странице из «Файлов».",
-                        "4. iPhone: faylı WhatsApp-da açın → «Paylaş» → «Fayllara saxla». Sonra səhifədə onu «Fayllar»dan seçin.",
-                        "4. iPhone: open the file in WhatsApp → Share → Save to Files. Then pick it on the page from Files."),
-                T.t("5. APK: после загрузки магнитола предложит установку. Если не предложила, нажмите «Установить» в списке ниже или откройте файл через файловый менеджер.",
-                        "5. APK: yükləndikdən sonra maqnitola quraşdırmağı təklif edəcək. Təklif etməsə, aşağıdakı siyahıda «Quraşdır» düyməsinə basın və ya faylı fayl meneceri ilə açın.",
-                        "5. APK: after upload the head unit will offer to install it. If it does not, tap Install in the list below or open the file with a file manager.")
+                T.t("3. Файл, полученный через WhatsApp (Android): в чате нажмите на файл → «Поделиться» → «Сохранить как» или откройте файл через файловый менеджер и сохраните его в папку «Загрузки». Потом выберите его на открывшейся странице. Скачанные файлы WhatsApp обычно лежат в Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (на Android 10 и более ранних: WhatsApp/Media/WhatsApp Documents).",
+                        "3. WhatsApp vasitəsilə alınan fayl (Android): çatda faylın üzərinə toxunun → «Paylaş» → «Fərqli saxla» seçin. Alternativ olaraq, fayl menecerindən istifadə edərək faylı «Yükləmələr» qovluğunda saxlayın. Sonra açılan səhifədə həmin faylı seçin. WhatsApp-dan endirilən fayllar adətən Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents qovluğunda yerləşir (Android 10 və daha əvvəlki versiyalarda: WhatsApp/Media/WhatsApp Documents).",
+                        "3. Files received via WhatsApp (Android): tap the file in the chat → Share → Save as, or use a file manager to save it to Downloads. Then pick it on the page that opens. Downloaded WhatsApp files are usually in Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (Android 10 and older: WhatsApp/Media/WhatsApp Documents)."),
+                T.t("4. iPhone: откройте файл в WhatsApp → «Поделиться» → «Сохранить в Файлы». Потом выберите его на открывшейся странице из «Файлов».",
+                        "4. iPhone: faylı WhatsApp-da açın → «Paylaş» → «Fayllara saxla». Sonra açılan səhifədə faylı «Fayllar» bölməsindən seçin.",
+                        "4. iPhone: open the file in WhatsApp → Share → Save to Files. Then pick it from Files on the page that opens."),
+                T.t("5. APK: после отправки APK на магнитолу она предложит его установить. Если не предложила, нажмите «Установить» в списке ниже или откройте файл через файловый менеджер.",
+                        "5. APK: fayl maqnitolaya yükləndikdən sonra maqnitola onun quraşdırılmasını təklif edəcək. Təklif etməsə, aşağıdakı siyahıda «Quraşdır» düyməsini basın və ya faylı fayl meneceri vasitəsilə açın.",
+                        "5. APK: after the APK has been uploaded, the head unit will offer to install it. If it does not, tap Install in the list below or open the file with a file manager.")
         };
         for (String h : hints) {
             TextView t = text(h, 15, false);
@@ -273,7 +273,7 @@ public class MainActivity extends Activity implements Core.UiListener {
         cb.setPadding(0, dp(10), 0, dp(4));
         right.addView(cb);
 
-        TextView rh = text(T.t("Получено", "Qəbul edilib", "Received"), 18, true);
+        TextView rh = text(T.t("Полученные файлы", "Qəbul edilən fayllar", "Received files"), 18, true);
         rh.setPadding(0, dp(12), 0, dp(4));
         right.addView(rh);
         listBox = new LinearLayout(this);
@@ -304,7 +304,7 @@ public class MainActivity extends Activity implements Core.UiListener {
         listBox.removeAllViews();
         List<FileReceiverServer.Received> items = core.snapshot();
         if (items.isEmpty()) {
-            listBox.addView(text(T.t("Пока ничего", "Hələlik heç nə", "Nothing yet"), 14, false));
+            listBox.addView(text(T.t("Пока ничего нет", "Hələ heç nə yoxdur.", "Nothing received yet"), 14, false));
             return;
         }
         for (int i = items.size() - 1; i >= 0; i--) {
@@ -361,11 +361,11 @@ public class MainActivity extends Activity implements Core.UiListener {
             s = T.t("Сервер остановлен.", "Server dayandırılıb.", "Server stopped.");
         } else if (addrs.isEmpty()) {
             s = T.t("Нет Wi-Fi. Подключите магнитолу к точке доступа телефона и подождите несколько секунд.",
-                    "Wi-Fi yoxdur. Maqnitolanı telefonun hotspotuna qoşun və bir neçə saniyə gözləyin.",
+                    "Wi-Fi yoxdur. Maqnitolanı telefonun hotspot-una qoşun və bir neçə saniyə gözləyin.",
                     "No Wi-Fi. Connect the head unit to the phone's hotspot and wait a few seconds.");
         } else {
             s = T.t("Сервер работает. Наведите камеру телефона на QR-код.",
-                    "Server işləyir. Telefonun kamerasını QR koda tutun.",
+                    "Server işləyir. Telefonun kamerasını QR-koda yönəldin.",
                     "Server is running. Point the phone camera at the QR code.");
         }
         statusView.setText(s);
