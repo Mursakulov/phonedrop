@@ -4,3 +4,7 @@ local.properties
 .idea/
 *.iml
 captures/
+
+# signing keys
+*.jks
+*.keystore

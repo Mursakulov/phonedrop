@@ -16,9 +16,25 @@ android {
         versionName '0.3'
     }
 
+    // Release signing key comes from CI secrets (never stored in the repository).
+    def ksPath = System.getenv('PD_KEYSTORE_PATH')
+    signingConfigs {
+        release {
+            if (ksPath) {
+                storeFile file(ksPath)
+                storePassword System.getenv('PD_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('PD_KEY_ALIAS')
+                keyPassword System.getenv('PD_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
+            if (ksPath) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
