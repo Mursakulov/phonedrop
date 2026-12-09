@@ -3,7 +3,6 @@ package net.phonedrop.receiver;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import java.util.Locale;
 
 /** Tiny three-language helper: 0 = Russian, 1 = Azerbaijani, 2 = English. */
 final class T {
@@ -22,14 +21,8 @@ final class T {
             lang = saved;
             return;
         }
-        String l = Locale.getDefault().getLanguage();
-        if ("az".equals(l)) {
-            lang = 1;
-        } else if ("en".equals(l)) {
-            lang = 2;
-        } else {
-            lang = 0;
-        }
+        // Default language is Azerbaijani; the user can switch with the language button.
+        lang = 1;
     }
 
     static synchronized void next(Context c) {

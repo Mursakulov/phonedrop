@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="az">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -78,13 +78,10 @@
     }
   };
 
-  var lang = 'ru';
+  var lang = 'az';
   try {
     var saved = window.localStorage && localStorage.getItem('pd_lang');
-    var nav = (navigator.language || 'ru').toLowerCase();
     if (saved && D[saved]) lang = saved;
-    else if (nav.indexOf('az') === 0) lang = 'az';
-    else if (nav.indexOf('en') === 0) lang = 'en';
   } catch (e) {}
 
   var TOKEN = (location.search.match(/[?&]k=([^&]+)/) || [])[1] || '';
