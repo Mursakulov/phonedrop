@@ -173,8 +173,7 @@
   }
 
   $('closeBtn').addEventListener('click', function () {
-    // Browsers only let a page close a tab it opened itself, so try, then show a final screen anyway.
-    try { window.close(); } catch (e) {}
+    // Always the same final screen. No window.close(): in Chrome it reveals whatever old tab lies underneath.
     $('main').hidden = true;
     $('fin').hidden = false;
     window.scrollTo(0, 0);
