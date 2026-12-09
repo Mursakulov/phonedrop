@@ -80,6 +80,7 @@ public class DiagnosticsActivity extends Activity {
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(root);
+        TopInset.apply(root);
         refresh();
     }
 

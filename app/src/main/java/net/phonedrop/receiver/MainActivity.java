@@ -307,6 +307,7 @@ public class MainActivity extends Activity implements Core.UiListener {
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
         setContentView(scroll);
+        TopInset.apply(page);
         shownUrl = "\u0000";
     }
 

@@ -40,6 +40,7 @@ final class Diagnostics {
         DisplayMetrics dm = ctx.getResources().getDisplayMetrics();
         sb.append("Screen: ").append(dm.widthPixels).append("x").append(dm.heightPixels)
                 .append(" @").append(dm.densityDpi).append("dpi, locale ").append(Locale.getDefault()).append('\n');
+        sb.append("Status bar height: ").append(TopInset.statusBarHeight(ctx)).append(" px\n");
 
         sb.append("\n-- Network --\n");
         try {
