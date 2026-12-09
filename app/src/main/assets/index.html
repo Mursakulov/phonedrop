@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Drop</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, Roboto, "Segoe UI", sans-serif; background: #f4f6f8; color: #1b1f23; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 4px 0 8px; }
+  .muted { color: #5b6670; font-size: 14px; margin: 0 0 18px; }
+  .btn { display: block; position: relative; overflow: hidden; text-align: center; padding: 18px 12px;
+         background: #1e88e5; color: #fff; font-size: 18px; font-weight: 600; border-radius: 12px; cursor: pointer; }
+  .btn input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  #list { margin: 18px 0; }
+  .row { background: #fff; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .nm { font-size: 14px; word-break: break-all; }
+  .bar { height: 6px; background: #e3e8ec; border-radius: 3px; margin: 8px 0 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: #1e88e5; }
+  .st { font-size: 13px; color: #5b6670; }
+  .ok .bar i { background: #2e7d32; }
+  .ok .st { color: #2e7d32; }
+  .fail .bar i { background: #c62828; }
+  .fail .st { color: #c62828; }
+  details { background: #fff; border-radius: 10px; padding: 10px 12px; margin-top: 14px; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { font-size: 14px; line-height: 1.45; margin: 8px 0; }
+  .lang { margin-top: 22px; text-align: center; font-size: 14px; }
+  .lang a { color: #1e88e5; text-decoration: none; margin: 0 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="muted" id="dest"></p>
+  <label class="btn"><span id="pickText"></span><input type="file" id="f" multiple></label>
+  <div id="list"></div>
+  <details>
+    <summary id="waTitle"></summary>
+    <div id="waBody"></div>
+  </details>
+  <div class="lang"><a href="#" data-l="ru">RU</a><a href="#" data-l="az">AZ</a><a href="#" data-l="en">EN</a></div>
+</div>
+<script>
+(function () {
+  var DEST = '{{DEST}}';
+  var D = {
+    ru: {
+      title: 'Отправка файлов на магнитолу',
+      dest: 'Файлы сохраняются в папку: ' + DEST,
+      pick: 'Выбрать файлы',
+      sending: 'Отправка…', done: 'Готово', err: 'Ошибка', neterr: 'Нет связи с магнитолой',
+      waTitle: 'Как отправить файл из WhatsApp',
+      wa: '<p><b>Android:</b> в чате нажмите на файл → «Поделиться» → «Сохранить как» (или любой файловый менеджер) → сохраните в «Загрузки». Потом нажмите «Выбрать файлы» здесь и найдите его в «Загрузках».</p>' +
+          '<p>Если файл уже скачан, он обычно лежит в: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (на Android 10 и старше: WhatsApp/Media/WhatsApp Documents). Отправленные вами файлы — в подпапке Sent.</p>' +
+          '<p><b>iPhone:</b> откройте файл в WhatsApp → «Поделиться» → «Сохранить в Файлы». Потом выберите его здесь из «Файлов».</p>'
+    },
+    az: {
+      title: 'Fayllari maqnitolaya göndərmək',
+      dest: 'Fayllar bu qovluğa saxlanılır: ' + DEST,
+      pick: 'Faylları seç',
+      sending: 'Göndərilir…', done: 'Hazırdır', err: 'Xəta', neterr: 'Maqnitola ilə əlaqə yoxdur',
+      waTitle: 'WhatsApp-dan faylı necə göndərmək olar',
+      wa: '<p><b>Android:</b> çatda fayla toxunun → «Paylaş» → «Fərqli saxla» (və ya istənilən fayl meneceri) → «Yükləmələr» qovluğuna saxlayın. Sonra burada «Faylları seç» düyməsinə basın və onu «Yükləmələr»-dən tapın.</p>' +
+          '<p>Fayl artıq endirilibsə, adətən burada olur: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (Android 10 və köhnədə: WhatsApp/Media/WhatsApp Documents). Sizin göndərdiyiniz fayllar Sent alt qovluğundadır.</p>' +
+          '<p><b>iPhone:</b> faylı WhatsApp-da açın → «Paylaş» → «Fayllara saxla». Sonra burada onu «Fayllar»-dan seçin.</p>'
+    },
+    en: {
+      title: 'Send files to the head unit',
+      dest: 'Files are saved to: ' + DEST,
+      pick: 'Choose files',
+      sending: 'Sending…', done: 'Done', err: 'Error', neterr: 'Cannot reach the head unit',
+      waTitle: 'How to send a file from WhatsApp',
+      wa: '<p><b>Android:</b> tap the file in the chat → Share → Save as (or any file manager) → save it to Downloads. Then tap "Choose files" here and pick it from Downloads.</p>' +
+          '<p>If the file is already downloaded it is usually in: Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Documents (Android 10 and older: WhatsApp/Media/WhatsApp Documents). Files you sent yourself are in the Sent subfolder.</p>' +
+          '<p><b>iPhone:</b> open the file in WhatsApp → Share → Save to Files. Then pick it here from Files.</p>'
+    }
+  };
+
+  var lang = 'ru';
+  try {
+    var saved = window.localStorage && localStorage.getItem('pd_lang');
+    var nav = (navigator.language || 'ru').toLowerCase();
+    if (saved && D[saved]) lang = saved;
+    else if (nav.indexOf('az') === 0) lang = 'az';
+    else if (nav.indexOf('en') === 0) lang = 'en';
+  } catch (e) {}
+
+  var TOKEN = (location.search.match(/[?&]k=([^&]+)/) || [])[1] || '';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function applyLang() {
+    var T = D[lang];
+    document.documentElement.lang = lang;
+    $('title').textContent = T.title;
+    $('dest').textContent = T.dest;
+    $('pickText').textContent = T.pick;
+    $('waTitle').textContent = T.waTitle;
+    $('waBody').innerHTML = T.wa;
+  }
+  applyLang();
+
+  var links = document.querySelectorAll('.lang a');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (ev) {
+      ev.preventDefault();
+      lang = this.getAttribute('data-l');
+      try { localStorage.setItem('pd_lang', lang); } catch (e) {}
+      applyLang();
+    });
+  }
+
+  function fmt(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+    return (n / 1073741824).toFixed(2) + ' GB';
+  }
+
+  var queue = [], busy = false;
+  var list = $('list');
+
+  $('f').addEventListener('change', function () {
+    var files = this.files;
+    for (var i = 0; i < files.length; i++) add(files[i]);
+    this.value = '';
+    next();
+  });
+
+  function add(file) {
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<div class="nm"></div><div class="bar"><i></i></div><div class="st"></div>';
+    row.querySelector('.nm').textContent = file.name + ' (' + fmt(file.size) + ')';
+    row.querySelector('.st').textContent = '…';
+    list.insertBefore(row, list.firstChild);
+    queue.push({ file: file, row: row });
+  }
+
+  function next() {
+    if (busy || !queue.length) return;
+    busy = true;
+    send(queue.shift(), function () { busy = false; next(); });
+  }
+
+  function send(it, cb) {
+    var row = it.row, bar = row.querySelector('.bar i'), st = row.querySelector('.st');
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '/upload', true);
+    xhr.setRequestHeader('X-File-Name', encodeURIComponent(it.file.name));
+    xhr.setRequestHeader('X-Token', TOKEN);
+    xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+    st.textContent = D[lang].sending;
+    xhr.upload.onprogress = function (e) {
+      if (e.lengthComputable) {
+        var p = Math.round(e.loaded * 100 / e.total);
+        bar.style.width = p + '%';
+        st.textContent = D[lang].sending + ' ' + p + '%';
+      }
+    };
+    xhr.onload = function () {
+      if (xhr.status === 200) {
+        bar.style.width = '100%';
+        row.className = 'row ok';
+        st.textContent = D[lang].done;
+      } else {
+        var m = '';
+        try { m = JSON.parse(xhr.responseText).error; } catch (e) {}
+        row.className = 'row fail';
+        st.textContent = D[lang].err + ': ' + (m || xhr.status);
+      }
+      cb();
+    };
+    xhr.onerror = function () {
+      row.className = 'row fail';
+      st.textContent = D[lang].neterr;
+      cb();
+    };
+    xhr.send(it.file);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'net.phonedrop.receiver'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'net.phonedrop.receiver'
+        minSdk 21
+        // targetSdk 28 on purpose: keeps the simple "legacy storage" behaviour on old head units
+        // (Android 9) and still installs on current Android. Android 10+ uses MediaStore in code.
+        targetSdk 28
+        versionCode 1
+        versionName '0.1'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // QR code encoder (pure Java, ~500 KB)
+    implementation 'com.google.zxing:core:3.5.3'
+}
