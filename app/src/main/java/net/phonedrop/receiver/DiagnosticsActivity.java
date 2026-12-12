@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -68,6 +69,24 @@ public class DiagnosticsActivity extends Activity {
                 saveToFile();
             }
         }));
+        // Narrow screens (phone): two rows, equal widths, so no button gets squeezed into a column of letters.
+        DisplayMetrics dm = getResources().getDisplayMetrics();
+        if (dm.widthPixels / dm.density < 700) {
+            View[] bs = new View[bar.getChildCount()];
+            for (int i = 0; i < bs.length; i++) {
+                bs[i] = bar.getChildAt(i);
+            }
+            bar.removeAllViews();
+            bar.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout r1 = new LinearLayout(this);
+            LinearLayout r2 = new LinearLayout(this);
+            for (int i = 0; i < bs.length; i++) {
+                (i < 2 ? r1 : r2).addView(bs[i], new LinearLayout.LayoutParams(0,
+                        ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            }
+            bar.addView(r1);
+            bar.addView(r2);
+        }
         root.addView(bar);
 
         ScrollView sv = new ScrollView(this);
