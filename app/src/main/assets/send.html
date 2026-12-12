@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Drop</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, Roboto, "Segoe UI", sans-serif; background: #f4f6f8; color: #1b1f23; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 22px; margin: 4px 0 8px; }
+  .muted { color: #5b6670; font-size: 14px; margin: 0 0 18px; }
+  .row { background: #fff; border-radius: 10px; padding: 12px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .nm { font-size: 15px; word-break: break-all; margin-bottom: 4px; }
+  .sz { font-size: 13px; color: #5b6670; margin-bottom: 10px; }
+  .btn { display: block; text-align: center; padding: 16px 12px; background: #1e88e5; color: #fff; font-size: 18px;
+         font-weight: 600; border-radius: 12px; text-decoration: none; }
+  .empty { background: #fff3e0; color: #8a4b00; border-radius: 10px; padding: 14px 12px; font-size: 15px; line-height: 1.4; }
+  .lang { margin-top: 22px; text-align: center; font-size: 14px; }
+  .lang a { color: #1e88e5; text-decoration: none; margin: 0 8px; }
+  .about { margin-top: 18px; text-align: center; font-size: 12px; color: #9aa3ab; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="muted" id="sub"></p>
+  <div id="list"></div>
+  <div id="empty" class="empty" hidden></div>
+  <div class="lang"><a href="#" data-l="az">AZ</a><a href="#" data-l="ru">RU</a><a href="#" data-l="en">EN</a></div>
+  <!--
+    Pasxalkanı tapdın. İndi bir də vicdanını tap — pulsuz olanı şəxsi mesajla satmağı dayandır.
+    Ты нашёл пасхалку. А теперь найди совесть и перестань продавать бесплатное через личку.
+  -->
+  <p class="about">{{ABOUT}}</p>
+</div>
+<script>
+(function () {
+  var D = {
+    ru: {
+      title: 'Файлы с магнитолы',
+      sub: 'Нажмите «Скачать» у нужного файла. Он сохранится в загрузки браузера.',
+      get: 'Скачать',
+      empty: 'Пока нет файлов. Выберите их на экране магнитолы — список обновится сам.',
+      lost: 'Нет связи с магнитолой. Проверьте, что телефон и магнитола в одной сети.'
+    },
+    az: {
+      title: 'Maqnitoladan fayllar',
+      sub: 'Lazım olan faylın yanında «Yüklə» düyməsini basın. Fayl brauzerin yükləmələrində saxlanılacaq.',
+      get: 'Yüklə',
+      empty: 'Hələ fayl yoxdur. Onları maqnitolanın ekranında seçin — siyahı özü yenilənəcək.',
+      lost: 'Maqnitola ilə əlaqə yoxdur. Telefonun və maqnitolanın eyni şəbəkədə olduğunu yoxlayın.'
+    },
+    en: {
+      title: 'Files from the head unit',
+      sub: 'Tap Download next to the file you need. It is saved to the browser downloads.',
+      get: 'Download',
+      empty: 'No files yet. Pick them on the head unit screen — the list updates by itself.',
+      lost: 'Cannot reach the head unit. Check that the phone and the head unit are on the same network.'
+    }
+  };
+
+  var lang = 'az';
+  try {
+    var saved = window.localStorage && localStorage.getItem('pd_lang');
+    if (saved && D[saved]) lang = saved;
+  } catch (e) {}
+
+  var TOKEN = (location.search.match(/[?&]k=([^&]+)/) || [])[1] || '';
+  var $ = function (id) { return document.getElementById(id); };
+  var files = [], lost = false;
+
+  function fmt(n) {
+    if (n < 0) return '?';
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+    return (n / 1073741824).toFixed(2) + ' GB';
+  }
+
+  function render() {
+    var T = D[lang];
+    document.documentElement.lang = lang;
+    $('title').textContent = T.title;
+    $('sub').textContent = T.sub;
+    var list = $('list');
+    list.innerHTML = '';
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      var row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = '<div class="nm"></div><div class="sz"></div><a class="btn"></a>';
+      row.querySelector('.nm').textContent = f.name;
+      row.querySelector('.sz').textContent = fmt(f.size);
+      var a = row.querySelector('.btn');
+      a.textContent = T.get;
+      a.href = '/dl?k=' + encodeURIComponent(TOKEN) + '&id=' + encodeURIComponent(f.id);
+      a.setAttribute('download', f.name);
+      list.appendChild(row);
+    }
+    var e = $('empty');
+    if (lost) { e.textContent = T.lost; e.hidden = false; }
+    else if (!files.length) { e.textContent = T.empty; e.hidden = false; }
+    else { e.hidden = true; }
+  }
+
+  function poll() {
+    var x = new XMLHttpRequest();
+    x.open('GET', '/files?k=' + encodeURIComponent(TOKEN), true);
+    x.onload = function () {
+      var changed = false;
+      try {
+        var j = JSON.parse(x.responseText);
+        var ids = j.files.map(function (f) { return f.id; }).join(',');
+        var old = files.map(function (f) { return f.id; }).join(',');
+        changed = ids !== old || lost;
+        files = j.files; lost = false;
+      } catch (e) { lost = true; changed = true; }
+      if (changed) render();
+    };
+    x.onerror = function () { if (!lost) { lost = true; render(); } };
+    x.send();
+  }
+
+  var links = document.querySelectorAll('.lang a');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (ev) {
+      ev.preventDefault();
+      lang = this.getAttribute('data-l');
+      try { localStorage.setItem('pd_lang', lang); } catch (e) {}
+      render();
+    });
+  }
+
+  render();
+  poll();
+  setInterval(poll, 3000);
+})();
+</script>
+</body>
+</html>

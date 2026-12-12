@@ -110,3 +110,40 @@
 - RU: Отсканируйте QR-код на экране магнитолы или введите адрес целиком, вместе с ?k=...
 - EN: Scan the QR code on the head unit or enter the full address including ?k=...
 - AZ [НОВОЕ, предложение]: Maqnitolanın ekranındakı QR-kodu skan edin və ya ünvanı ?k=... ilə birlikdə tam daxil edin.
+
+
+---
+
+## v1.1 [НОВОЕ] — тексты, ещё не проверенные носителем AZ
+
+| Где | AZ | RU | EN |
+|---|---|---|---|
+| Главный экран, кнопка | Qəbul et | Принять | Receive |
+| Главный экран, подпись | Telefondan maqnitolaya fayllar | Файлы с телефона на магнитолу | Files from phone to head unit |
+| Главный экран, кнопка | Göndər | Отправить | Send |
+| Главный экран, подпись | Maqnitoladan telefona fayllar | Файлы с магнитолы на телефон | Files from head unit to phone |
+| Кнопка в шапке | Geri | Назад | Back |
+| Красная подсказка | Xəta var. «Diaqnostika» düyməsinə basın. | Есть ошибка. Нажмите «Диагностика». | There is an error. Tap Diagnostics. |
+| Заголовок экрана отправки | Telefona fayllar | Файлы на телефон | Files to phone |
+| Совет 1 (отправка) | Aşağıdan fayllar seçin və ya maqnitoladakı başqa tətbiqdə «Paylaş» düyməsini basın. | Выберите файлы ниже или нажмите «Поделиться» в другом приложении магнитолы. | Pick files below, or use Share in another head-unit app. |
+| Совет 2 (отправка) | Telefonda hotspotu aktivləşdirin və maqnitolanı ona qoşun. QR-kodu telefonun kamerası ilə skan edin və açılan səhifədə lazım olan faylın yanında «Yüklə» düyməsini basın. | Включите на телефоне точку доступа и подключите к ней магнитолу. Отсканируйте QR-код камерой телефона и на открывшейся странице нажмите «Скачать» у нужного файла. | Turn on the phone's hotspot and connect the head unit to it. Scan the QR code with the phone camera and tap Download next to the file you need on the page that opens. |
+| Совет 3 (отправка) | Fayl telefonun brauzerinin yükləmələrində saxlanılacaq. | Файл сохранится в загрузки браузера телефона. | The file is saved to the phone browser's downloads. |
+| Блок списка | Göndəriləcək fayllar | Файлы для отправки | Files to send |
+| Пусто | Hələ heç nə seçilməyib. | Пока ничего не выбрано. | Nothing selected yet. |
+| Кнопка | Sil | Убрать | Remove |
+| Блок выбора | Fayl seç | Выбрать файл | Choose a file |
+| Кнопки папок | Yükləmələr / Phone / Digər… | Загрузки / Phone / Другое… | Downloads / Phone / Other… |
+| Папка пуста | Bu qovluqda fayl yoxdur (və ya giriş yoxdur). «Digər…» düyməsini yoxlayın. | В этой папке файлов нет (или нет доступа). Попробуйте «Другое…». | No files in this folder (or no access). Try Other…. |
+| Нет системного выбора | Bu cihazda sistem fayl seçicisi yoxdur. | На этом устройстве нет системного выбора файлов. | This device has no system file picker. |
+| Статус (файлов нет) | Əvvəlcə aşağıdan fayllar seçin, sonra telefonun kamerasını QR-koda yönəldin. | Сначала выберите файлы ниже, затем наведите камеру телефона на QR-код. | First pick files below, then point the phone camera at the QR code. |
+| Поделиться, пусто | Göndərmək üçün heç nə yoxdur: tətbiq fayl ötürmədi. | Нечего отправить: приложение не передало файл. | Nothing to send: the app did not pass a file. |
+
+### Страница на телефоне (отправка с магнитолы)
+
+| | AZ | RU | EN |
+|---|---|---|---|
+| Заголовок | Maqnitoladan fayllar | Файлы с магнитолы | Files from the head unit |
+| Пояснение | Lazım olan faylın yanında «Yüklə» düyməsini basın. Fayl brauzerin yükləmələrində saxlanılacaq. | Нажмите «Скачать» у нужного файла. Он сохранится в загрузки браузера. | Tap Download next to the file you need. It is saved to the browser downloads. |
+| Кнопка | Yüklə | Скачать | Download |
+| Пусто | Hələ fayl yoxdur. Onları maqnitolanın ekranında seçin — siyahı özü yenilənəcək. | Пока нет файлов. Выберите их на экране магнитолы — список обновится сам. | No files yet. Pick them on the head unit screen — the list updates by itself. |
+| Нет связи | Maqnitola ilə əlaqə yoxdur. Telefonun və maqnitolanın eyni şəbəkədə olduğunu yoxlayın. | Нет связи с магнитолой. Проверьте, что телефон и магнитола в одной сети. | Cannot reach the head unit. Check that the phone and the head unit are on the same network. |

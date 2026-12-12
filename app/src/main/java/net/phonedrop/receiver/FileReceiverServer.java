@@ -5,6 +5,7 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.List;
 import java.net.InetSocketAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -20,8 +21,11 @@ import java.util.concurrent.ThreadFactory;
  * Tiny HTTP server that serves the upload page and receives files.
  * Pure Java (no Android classes) so it can be tested on a normal JDK.
  *
- * GET  /?k=TOKEN   -> upload page
- * POST /upload     -> raw body = file, headers X-File-Name (percent-encoded) and X-Token
+ * GET  /?k=TOKEN        -> upload page (phone -> head unit)
+ * POST /upload          -> raw body = file, headers X-File-Name (percent-encoded) and X-Token
+ * GET  /s?k=TOKEN       -> download page (head unit -> phone)
+ * GET  /files?k=TOKEN   -> JSON list of files prepared for the phone
+ * GET  /dl?k=TOKEN&id=N -> one prepared file (HEAD supported)
  */
 public final class FileReceiverServer {
 
@@ -54,10 +58,44 @@ public final class FileReceiverServer {
         Session open(String safeName, long length) throws IOException;
     }
 
+    /** Opens a fresh stream over a file prepared for sending. */
+    public interface Opener {
+        InputStream open() throws IOException;
+    }
+
+    /** A file the head unit offers to the phone. size = -1 if unknown. */
+    public static final class Outgoing {
+        public final String id;
+        public final String name;
+        public final long size;
+        public final String mime;
+        public final Opener opener;
+
+        public Outgoing(String id, String name, long size, String mime, Opener opener) {
+            this.id = id;
+            this.name = name;
+            this.size = size;
+            this.mime = mime;
+            this.opener = opener;
+        }
+    }
+
+    public interface Outbox {
+        List<Outgoing> list();
+
+        Outgoing find(String id);
+    }
+
     public interface Listener {
         void onReceived(Received r);
 
         void onFailed(String name, String reason);
+
+        /** A prepared file was fully handed to the phone. */
+        void onSent(String name, long bytes);
+
+        /** The head unit could not read a prepared file. (A phone that simply walks away is only logged.) */
+        void onSendFailed(String name, String reason);
     }
 
     public interface Page {
@@ -67,6 +105,8 @@ public final class FileReceiverServer {
     private final Sink sink;
     private final Listener listener;
     private final Page page;
+    private final Page sendPage;
+    private final Outbox outbox;
     private final String token;
 
     private ServerSocket serverSocket;
@@ -74,10 +114,13 @@ public final class FileReceiverServer {
     private volatile boolean running;
     private int port;
 
-    public FileReceiverServer(Sink sink, Listener listener, Page page, String token) {
+    public FileReceiverServer(Sink sink, Listener listener, Page page, Page sendPage, Outbox outbox,
+                              String token) {
         this.sink = sink;
         this.listener = listener;
         this.page = page;
+        this.sendPage = sendPage;
+        this.outbox = outbox;
         this.token = token;
     }
 
@@ -213,8 +256,26 @@ public final class FileReceiverServer {
                 query = target.substring(q + 1);
             }
 
+            if ("HEAD".equals(method) && "/dl".equals(path)) {
+                handleDownload(out, h, query, true);
+                return;
+            }
             if ("GET".equals(method)) {
-                if ("/".equals(path)) {
+                if ("/dl".equals(path)) {
+                    handleDownload(out, h, query, false);
+                } else if ("/s".equals(path)) {
+                    if (!tokenOk(h, query)) {
+                        respond(out, 403, "text/html; charset=utf-8", FORBIDDEN_PAGE.getBytes("UTF-8"));
+                        return;
+                    }
+                    respond(out, 200, "text/html; charset=utf-8", sendPage.html());
+                } else if ("/files".equals(path)) {
+                    if (!tokenOk(h, query)) {
+                        respondJson(out, 403, false, "bad token");
+                        return;
+                    }
+                    respond(out, 200, "application/json; charset=utf-8", filesJson().getBytes("UTF-8"));
+                } else if ("/".equals(path)) {
                     if (!tokenOk(h, query)) {
                         respond(out, 403, "text/html; charset=utf-8", FORBIDDEN_PAGE.getBytes("UTF-8"));
                         return;
@@ -337,6 +398,124 @@ public final class FileReceiverServer {
                 // client already gone
             }
         }
+    }
+
+    private String filesJson() {
+        StringBuilder sb = new StringBuilder("{\"files\":[");
+        List<Outgoing> l = outbox.list();
+        for (int i = 0; i < l.size(); i++) {
+            Outgoing o = l.get(i);
+            if (i > 0) {
+                sb.append(',');
+            }
+            sb.append("{\"id\":\"").append(jsonEscape(o.id)).append("\",\"name\":\"")
+                    .append(jsonEscape(o.name)).append("\",\"size\":").append(o.size).append('}');
+        }
+        return sb.append("]}").toString();
+    }
+
+    private void handleDownload(OutputStream out, Map<String, String> h, String query, boolean headOnly)
+            throws IOException {
+        if (!tokenOk(h, query)) {
+            respond(out, 403, "text/plain; charset=utf-8", "Forbidden".getBytes("UTF-8"));
+            return;
+        }
+        Outgoing o = outbox.find(queryParam(query, "id"));
+        if (o == null) {
+            respond(out, 404, "text/plain; charset=utf-8", "Not found".getBytes("UTF-8"));
+            return;
+        }
+        InputStream src = null;
+        if (!headOnly) {
+            try {
+                src = o.opener.open();
+            } catch (IOException | RuntimeException e) {
+                AppLog.i("cannot open for sending " + o.name + ": " + e);
+                listener.onSendFailed(o.name, String.valueOf(e));
+                respond(out, 500, "text/plain; charset=utf-8", "Cannot read file".getBytes("UTF-8"));
+                return;
+            }
+        }
+        try {
+            String mime = o.mime == null || o.mime.length() == 0 ? "application/octet-stream" : o.mime;
+            String head = "HTTP/1.1 200 OK\r\n"
+                    + "Content-Type: " + mime + "\r\n"
+                    + (o.size >= 0 ? "Content-Length: " + o.size + "\r\n" : "")
+                    + "Content-Disposition: attachment; filename=\"" + asciiName(o.name) + "\"; filename*=UTF-8''"
+                    + pctEncode(o.name) + "\r\n"
+                    + "Cache-Control: no-store\r\n"
+                    + "X-Made-By: Ceyhun Mursakulov\r\n"
+                    + "X-Pasxalka: Pasxalkani tapdin. Indi bir de vicdanini tap - pulsuz olani sexsi mesajla satmagi dayandir.\r\n"
+                    + "X-Easter-Egg: You found the easter egg. Now find your conscience and stop selling free stuff via DM.\r\n"
+                    + "Connection: close\r\n\r\n";
+            out.write(head.getBytes("ISO-8859-1"));
+            if (headOnly) {
+                out.flush();
+                return;
+            }
+            byte[] buf = new byte[64 * 1024];
+            long total = 0;
+            while (true) {
+                int n;
+                try {
+                    n = src.read(buf);
+                } catch (IOException | RuntimeException e) {
+                    AppLog.i("read error while sending " + o.name + ": " + e);
+                    listener.onSendFailed(o.name, String.valueOf(e));
+                    return; // connection closes with a short body; the phone sees an incomplete download
+                }
+                if (n < 0) {
+                    break;
+                }
+                try {
+                    out.write(buf, 0, n);
+                } catch (IOException e) {
+                    AppLog.i("phone stopped downloading " + o.name + " after " + total + " B: " + e);
+                    return;
+                }
+                total += n;
+            }
+            out.flush();
+            AppLog.i("sent " + o.name + " (" + total + " B)");
+            listener.onSent(o.name, total);
+        } finally {
+            if (src != null) {
+                try {
+                    src.close();
+                } catch (IOException ignored) {
+                    // ignore
+                }
+            }
+        }
+    }
+
+    /** Header-safe fallback name: ASCII only, no quotes/backslashes/semicolons/percent signs. */
+    private static String asciiName(String n) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < n.length(); i++) {
+            char c = n.charAt(i);
+            sb.append(c >= 32 && c < 127 && "\"\\;%".indexOf(c) < 0 ? c : '_');
+        }
+        return sb.toString();
+    }
+
+    /** RFC 5987 percent-encoding of UTF-8 bytes. */
+    private static String pctEncode(String n) {
+        StringBuilder sb = new StringBuilder();
+        try {
+            for (byte b : n.getBytes("UTF-8")) {
+                int c = b & 0xff;
+                if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+                        || "!#$&+-.^_`|~".indexOf(c) >= 0) {
+                    sb.append((char) c);
+                } else {
+                    sb.append(String.format(Locale.ROOT, "%%%02X", c));
+                }
+            }
+        } catch (java.io.UnsupportedEncodingException e) {
+            return "file";
+        }
+        return sb.toString();
     }
 
     private boolean tokenOk(Map<String, String> h, String query) {

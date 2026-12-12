@@ -40,7 +40,8 @@ final class Diagnostics {
         DisplayMetrics dm = ctx.getResources().getDisplayMetrics();
         sb.append("Screen: ").append(dm.widthPixels).append("x").append(dm.heightPixels)
                 .append(" @").append(dm.densityDpi).append("dpi, locale ").append(Locale.getDefault()).append('\n');
-        sb.append("Status bar height: ").append(TopInset.statusBarHeight(ctx)).append(" px\n");
+        sb.append("Status bar height (system): ").append(TopInset.statusBarHeight(ctx)).append(" px\n");
+        sb.append("Top inset applied: ").append(TopInset.last()).append('\n');
 
         sb.append("\n-- Network --\n");
         try {
@@ -59,7 +60,13 @@ final class Diagnostics {
         }
 
         sb.append("\n-- Server --\n");
-        sb.append("Running: ").append(core.isRunning()).append(", port ").append(core.port()).append('\n');
+        sb.append("Running: ").append(core.isRunning()).append(", port ").append(core.port())
+                .append(", start failed: ").append(core.startFailed()).append('\n');
+        List<String> errs = core.errorsSnapshot();
+        sb.append("Transfer errors since last look: ").append(errs.size()).append('\n');
+        for (String e : errs) {
+            sb.append("  ").append(e).append('\n');
+        }
 
         sb.append("\n-- Permissions / storage --\n");
         if (Build.VERSION.SDK_INT >= 29) {
@@ -94,6 +101,12 @@ final class Diagnostics {
         sb.append("\n-- Received files (").append(core.snapshot().size()).append(") --\n");
         for (FileReceiverServer.Received r : core.snapshot()) {
             sb.append(r.where).append("  ").append(r.size).append(" B\n");
+        }
+
+        List<FileReceiverServer.Outgoing> outs = core.outgoingSnapshot();
+        sb.append("\n-- Prepared for sending (").append(outs.size()).append(") --\n");
+        for (FileReceiverServer.Outgoing o : outs) {
+            sb.append(o.name).append("  ").append(o.size).append(" B  ").append(o.mime).append('\n');
         }
 
         sb.append("\n-- Log --\n");

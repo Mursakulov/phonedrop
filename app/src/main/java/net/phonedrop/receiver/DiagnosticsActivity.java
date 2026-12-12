@@ -82,6 +82,8 @@ public class DiagnosticsActivity extends Activity {
         setContentView(root);
         TopInset.apply(root);
         refresh();
+        // The report above already lists the errors; now they count as seen and the red button goes away.
+        core.ackErrors();
     }
 
     private Button btn(String text, View.OnClickListener l) {
