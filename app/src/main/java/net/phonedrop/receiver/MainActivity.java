@@ -113,8 +113,16 @@ public class MainActivity extends Activity {
     private Button big(String title, String sub, final Class<?> target) {
         Button b = new Button(this);
         b.setAllCaps(false);
-        b.setText(title + "\n" + sub);
-        b.setTextSize(24);
+        // Big bold title, small explanation under it.
+        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(title + "\n" + sub);
+        sb.setSpan(new android.text.style.RelativeSizeSpan(1.0f), 0, title.length(),
+                android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, title.length(),
+                android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sb.setSpan(new android.text.style.RelativeSizeSpan(0.4f), title.length() + 1, sb.length(),
+                android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+        b.setText(sb);
+        b.setTextSize(44);
         b.setMinHeight(Ui.dp(this, 120));
         b.setOnClickListener(new View.OnClickListener() {
             @Override
