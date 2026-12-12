@@ -220,7 +220,7 @@ public class SendActivity extends Activity implements Core.UiListener {
         AppLog.i("Поделиться: добавлено " + added + " (" + type + ")");
         if (added == 0) {
             Toast.makeText(this, T.t("Нечего отправить: приложение не передало файл.",
-                    "Göndərmək üçün heç nə yoxdur: tətbiq fayl ötürmədi.",
+                    "Göndərmək üçün heç nə yoxdur: tətbiq heç bir fayl göndərmədi.",
                     "Nothing to send: the app did not pass a file."), Toast.LENGTH_LONG).show();
         }
     }
@@ -334,14 +334,14 @@ public class SendActivity extends Activity implements Core.UiListener {
         right.addView(text(T.t("Подсказки", "Məsləhətlər", "Tips"), 18, true));
         String[] hints = new String[]{
                 T.t("1. Выберите файлы ниже или нажмите «Поделиться» в другом приложении магнитолы.",
-                        "1. Aşağıdan fayllar seçin və ya maqnitoladakı başqa tətbiqdə «Paylaş» düyməsini basın.",
+                        "1. Aşağıdan faylları seçin və ya maqnitoladakı başqa tətbiqdə «Paylaş» düyməsini basın.",
                         "1. Pick files below, or use Share in another head-unit app."),
                 T.t("2. Включите на телефоне точку доступа и подключите к ней магнитолу. Отсканируйте QR-код камерой телефона и на открывшейся странице нажмите «Скачать» у нужного файла.",
                         "2. Telefonda hotspotu aktivləşdirin və maqnitolanı ona qoşun. QR-kodu telefonun kamerası ilə skan edin və açılan səhifədə lazım olan faylın yanında «Yüklə» düyməsini basın.",
                         "2. Turn on the phone's hotspot and connect the head unit to it. Scan the QR code with the phone camera and tap Download next to the file you need on the page that opens."),
-                T.t("3. Файл сохранится в загрузки браузера телефона.",
-                        "3. Fayl telefonun brauzerinin yükləmələrində saxlanılacaq.",
-                        "3. The file is saved to the phone browser's downloads.")
+                T.t("3. Файл сохранится в папку загрузок браузера телефона.",
+                        "3. Fayl telefonun brauzerindəki yükləmələr qovluğunda saxlanılacaq.",
+                        "3. The file will be saved to your phone browser's Downloads folder.")
         };
         for (String h : hints) {
             TextView t = text(h, 15, false);
@@ -425,7 +425,7 @@ public class SendActivity extends Activity implements Core.UiListener {
             row.setPadding(0, dp(2), 0, dp(2));
             row.addView(text(o.name + "  (" + Ui.humanSize(o.size) + ")", 14, false),
                     new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            row.addView(btn(T.t("Убрать", "Sil", "Remove"), new View.OnClickListener() {
+            row.addView(btn(T.t("Убрать", "Siyahıdan sil", "Remove"), new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     core.removeOutgoing(o.id);
@@ -447,7 +447,7 @@ public class SendActivity extends Activity implements Core.UiListener {
         List<Item> items = listFolder(folder == 2);
         if (items.isEmpty()) {
             pickBox.addView(text(T.t("В этой папке файлов нет (или нет доступа). Попробуйте «Другое…».",
-                    "Bu qovluqda fayl yoxdur (və ya giriş yoxdur). «Digər…» düyməsini yoxlayın.",
+                    "Bu qovluqda fayl yoxdur (və ya giriş yoxdur). «Digər…» seçimini yoxlayın.",
                     "No files in this folder (or no access). Try Other…."), 14, false));
             return;
         }
@@ -563,7 +563,7 @@ public class SendActivity extends Activity implements Core.UiListener {
             startActivityForResult(i, REQ_PICK);
         } catch (ActivityNotFoundException e) {
             AppLog.i("no system file picker: " + e);
-            Toast.makeText(this, T.t("На этом устройстве нет системного выбора файлов.",
+            Toast.makeText(this, T.t("На этом устройстве нет системного средства выбора файлов.",
                     "Bu cihazda sistem fayl seçicisi yoxdur.",
                     "This device has no system file picker."), Toast.LENGTH_LONG).show();
         }
@@ -618,7 +618,7 @@ public class SendActivity extends Activity implements Core.UiListener {
                     "No Wi-Fi. Connect the head unit to the phone's hotspot and wait a few seconds.");
         } else if (core.outgoingSnapshot().isEmpty()) {
             s = T.t("Сначала выберите файлы ниже, затем наведите камеру телефона на QR-код.",
-                    "Əvvəlcə aşağıdan fayllar seçin, sonra telefonun kamerasını QR-koda yönəldin.",
+                    "Əvvəlcə aşağıdan faylları seçin, sonra telefonun kamerasını QR-koda yönəldin.",
                     "First pick files below, then point the phone camera at the QR code.");
         } else {
             s = T.t("Сервер работает. Наведите камеру телефона на QR-код.",

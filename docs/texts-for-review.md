@@ -16,7 +16,7 @@
 | Кнопка | İşə sal | Запустить | Start |
 | Статус | Server işləyir. Telefonun kamerasını QR-koda yönəldin. | Сервер работает. Наведите камеру телефона на QR-код. | Server is running. Point the phone camera at the QR code. |
 | Статус | Server dayandırılıb. | Сервер остановлен. | Server stopped. |
-| Статус | Wi-Fi yoxdur. Maqnitolanı telefonun hotspot-una qoşun və bir neçə saniyə gözləyin. | Нет Wi-Fi. Подключите магнитолу к точке доступа телефона и подождите несколько секунд. | No Wi-Fi. Connect the head unit to the phone's hotspot and wait a few seconds. |
+| Статус | Wi-Fi yoxdur. Maqnitolanı telefonun hotspotuna qoşun və bir neçə saniyə gözləyin. | Нет Wi-Fi. Подключите магнитолу к точке доступа телефона и подождите несколько секунд. | No Wi-Fi. Connect the head unit to the phone's hotspot and wait a few seconds. |
 | Под QR | Digər ünvanlar: | Другие адреса: | Other addresses: |
 | Флажок | APK-nı dərhal quraşdırmağı təklif et | Сразу предлагать установку APK | Offer to install APK right away |
 | Раздел | Qəbul edilən fayllar | Полученные файлы | Received files |
@@ -34,7 +34,7 @@
 - EN: Received files are saved to Downloads → Phone (Download/Phone).
 
 **2.**
-- AZ: Hər iki cihaz eyni şəbəkəyə qoşulmalıdır: telefonda hotspot-u aktivləşdirin və maqnitolanı həmin şəbəkəyə qoşun. Sonra QR-kodu telefonun kamerası ilə skan edin və açılan səhifədə faylları seçin.
+- AZ: Hər iki cihaz eyni şəbəkəyə qoşulmalıdır: telefonda hotspotu aktivləşdirin və maqnitolanı həmin şəbəkəyə qoşun. Sonra QR-kodu telefonun kamerası ilə skan edin və açılan səhifədə faylları seçin.
 - RU: Телефон и магнитола должны быть в одной сети: включите точку доступа на телефоне и подключите к ней магнитолу. Затем отсканируйте QR-код камерой телефона и выберите файлы на открывшейся странице.
 - EN: Phone and head unit must be on the same network: turn on the phone's hotspot and connect the head unit to it. Then scan the QR code with the phone camera and pick files on the page that opens.
 
@@ -125,25 +125,27 @@
 | Кнопка в шапке | Geri | Назад | Back |
 | Красная подсказка | Xəta var. «Diaqnostika» düyməsinə basın. | Есть ошибка. Нажмите «Диагностика». | There is an error. Tap Diagnostics. |
 | Заголовок экрана отправки | Telefona fayllar | Файлы на телефон | Files to phone |
-| Совет 1 (отправка) | Aşağıdan fayllar seçin və ya maqnitoladakı başqa tətbiqdə «Paylaş» düyməsini basın. | Выберите файлы ниже или нажмите «Поделиться» в другом приложении магнитолы. | Pick files below, or use Share in another head-unit app. |
+| Совет 1 (отправка) | Aşağıdan faylları seçin və ya maqnitoladakı başqa tətbiqdə «Paylaş» düyməsini basın. | Выберите файлы ниже или нажмите «Поделиться» в другом приложении магнитолы. | Pick files below, or use Share in another head-unit app. |
 | Совет 2 (отправка) | Telefonda hotspotu aktivləşdirin və maqnitolanı ona qoşun. QR-kodu telefonun kamerası ilə skan edin və açılan səhifədə lazım olan faylın yanında «Yüklə» düyməsini basın. | Включите на телефоне точку доступа и подключите к ней магнитолу. Отсканируйте QR-код камерой телефона и на открывшейся странице нажмите «Скачать» у нужного файла. | Turn on the phone's hotspot and connect the head unit to it. Scan the QR code with the phone camera and tap Download next to the file you need on the page that opens. |
-| Совет 3 (отправка) | Fayl telefonun brauzerinin yükləmələrində saxlanılacaq. | Файл сохранится в загрузки браузера телефона. | The file is saved to the phone browser's downloads. |
+| Совет 3 (отправка) | Fayl telefonun brauzerindəki yükləmələr qovluğunda saxlanılacaq. | Файл сохранится в папку загрузок браузера телефона. | The file will be saved to your phone browser's Downloads folder. |
 | Блок списка | Göndəriləcək fayllar | Файлы для отправки | Files to send |
 | Пусто | Hələ heç nə seçilməyib. | Пока ничего не выбрано. | Nothing selected yet. |
-| Кнопка | Sil | Убрать | Remove |
+| Кнопка | Siyahıdan sil | Убрать | Remove |
 | Блок выбора | Fayl seç | Выбрать файл | Choose a file |
 | Кнопки папок | Yükləmələr / Phone / Digər… | Загрузки / Phone / Другое… | Downloads / Phone / Other… |
-| Папка пуста | Bu qovluqda fayl yoxdur (və ya giriş yoxdur). «Digər…» düyməsini yoxlayın. | В этой папке файлов нет (или нет доступа). Попробуйте «Другое…». | No files in this folder (or no access). Try Other…. |
-| Нет системного выбора | Bu cihazda sistem fayl seçicisi yoxdur. | На этом устройстве нет системного выбора файлов. | This device has no system file picker. |
-| Статус (файлов нет) | Əvvəlcə aşağıdan fayllar seçin, sonra telefonun kamerasını QR-koda yönəldin. | Сначала выберите файлы ниже, затем наведите камеру телефона на QR-код. | First pick files below, then point the phone camera at the QR code. |
-| Поделиться, пусто | Göndərmək üçün heç nə yoxdur: tətbiq fayl ötürmədi. | Нечего отправить: приложение не передало файл. | Nothing to send: the app did not pass a file. |
+| Папка пуста | Bu qovluqda fayl yoxdur (və ya giriş yoxdur). «Digər…» seçimini yoxlayın. | В этой папке файлов нет (или нет доступа). Попробуйте «Другое…». | No files in this folder (or no access). Try Other…. |
+| Нет системного выбора | Bu cihazda sistem fayl seçicisi yoxdur. | На этом устройстве нет системного средства выбора файлов. | This device has no system file picker. |
+| Статус (файлов нет) | Əvvəlcə aşağıdan faylları seçin, sonra telefonun kamerasını QR-koda yönəldin. | Сначала выберите файлы ниже, затем наведите камеру телефона на QR-код. | First pick files below, then point the phone camera at the QR code. |
+| Поделиться, пусто | Göndərmək üçün heç nə yoxdur: tətbiq heç bir fayl göndərmədi. | Нечего отправить: приложение не передало файл. | Nothing to send: the app did not pass a file. |
 
 ### Страница на телефоне (отправка с магнитолы)
 
 | | AZ | RU | EN |
 |---|---|---|---|
 | Заголовок | Maqnitoladan fayllar | Файлы с магнитолы | Files from the head unit |
-| Пояснение | Lazım olan faylın yanında «Yüklə» düyməsini basın. Fayl brauzerin yükləmələrində saxlanılacaq. | Нажмите «Скачать» у нужного файла. Он сохранится в загрузки браузера. | Tap Download next to the file you need. It is saved to the browser downloads. |
+| Пояснение | Lazım olan faylın yanında «Yüklə» düyməsini basın. Fayl telefonun brauzerindəki yükləmələr qovluğunda saxlanılacaq. | Нажмите «Скачать» у нужного файла. Он сохранится в папку загрузок браузера телефона. | Tap Download next to the file you need. It will be saved to your phone browser's Downloads folder. |
 | Кнопка | Yüklə | Скачать | Download |
-| Пусто | Hələ fayl yoxdur. Onları maqnitolanın ekranında seçin — siyahı özü yenilənəcək. | Пока нет файлов. Выберите их на экране магнитолы — список обновится сам. | No files yet. Pick them on the head unit screen — the list updates by itself. |
-| Нет связи | Maqnitola ilə əlaqə yoxdur. Telefonun və maqnitolanın eyni şəbəkədə olduğunu yoxlayın. | Нет связи с магнитолой. Проверьте, что телефон и магнитола в одной сети. | Cannot reach the head unit. Check that the phone and the head unit are on the same network. |
+| Пусто | Hələ fayl yoxdur. Onları maqnitolanın ekranında seçin — siyahı özü yenilənəcək. | Пока нет файлов. Выберите их на экране магнитолы — список обновится сам. | No files yet. Pick them on the head unit screen — the list will update automatically. |
+| Нет связи | Maqnitola ilə əlaqə yoxdur. Telefonla maqnitolanın eyni şəbəkəyə qoşulduğunu yoxlayın. | Нет связи с магнитолой. Проверьте, что телефон и магнитола в одной сети. | Cannot reach the head unit. Check that the phone and the head unit are on the same network. |
+
+_Рецензия 12.12.2026 учтена: AZ №8, 10, 13, 16, 18, 19, 21, 24; RU №10, 17, 21; EN №10, 21, 23. Оставлено как в v1.0: «Paylaş», «hotspotu», EN «with the phone camera»._
