@@ -113,16 +113,18 @@ public class MainActivity extends Activity {
     private Button big(String title, String sub, final Class<?> target) {
         Button b = new Button(this);
         b.setAllCaps(false);
-        // Big bold title, small explanation under it.
-        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(title + "\n" + sub);
-        sb.setSpan(new android.text.style.RelativeSizeSpan(1.0f), 0, title.length(),
+        // Big bold title, a blank line (half height) of air, then a small caption.
+        android.text.SpannableStringBuilder sb =
+                new android.text.SpannableStringBuilder(title + "\n \n" + sub);
+        int tl = title.length();
+        sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, tl,
                 android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, title.length(),
+        sb.setSpan(new android.text.style.RelativeSizeSpan(0.5f), tl + 1, tl + 2,
                 android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
-        sb.setSpan(new android.text.style.RelativeSizeSpan(0.4f), title.length() + 1, sb.length(),
+        sb.setSpan(new android.text.style.RelativeSizeSpan(0.3f), tl + 3, sb.length(),
                 android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         b.setText(sb);
-        b.setTextSize(44);
+        b.setTextSize(56);
         b.setMinHeight(Ui.dp(this, 120));
         b.setOnClickListener(new View.OnClickListener() {
             @Override
