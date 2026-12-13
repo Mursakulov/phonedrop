@@ -30,7 +30,19 @@ public class DiagnosticsActivity extends Activity {
         super.onCreate(savedInstanceState);
         T.init(this);
         core = Core.get(this);
+        build();
+        // The report is already on screen and lists the errors; now they count as seen and the red button goes away.
+        core.ackErrors();
+    }
 
+    /** The button layout depends on the screen width, so it is rebuilt when the screen is rotated. */
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        build();
+    }
+
+    private void build() {
         int pad = Math.round(12 * getResources().getDisplayMetrics().density);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -101,8 +113,6 @@ public class DiagnosticsActivity extends Activity {
         setContentView(root);
         TopInset.apply(root);
         refresh();
-        // The report above already lists the errors; now they count as seen and the red button goes away.
-        core.ackErrors();
     }
 
     private Button btn(String text, View.OnClickListener l) {
