@@ -3,7 +3,7 @@ package net.phonedrop.receiver;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
-import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
 import android.graphics.Typeface;
 import android.view.View;
 import android.widget.Button;
@@ -39,20 +39,38 @@ final class Ui {
         return t;
     }
 
-    /** Red "something is wrong" look for a button; the normal look comes back when {@code on} is false. */
+    /** What a button looked like before it was ever turned red. */
+    private static final class Saved {
+        Drawable bg;
+        ColorStateList text;
+        boolean on;
+    }
+
+    /**
+     * Red "something is wrong" look for a button. A button that never turns red is never touched; when it
+     * does, its original background is put back as is (no colour filters, which can break the normal look).
+     */
     static void setDanger(Button b, boolean on) {
-        if (b.getTag() == null) {
-            b.setTag(b.getTextColors());
+        Saved s = (Saved) b.getTag();
+        if (s == null) {
+            if (!on) {
+                return;
+            }
+            s = new Saved();
+            s.bg = b.getBackground();
+            s.text = b.getTextColors();
+            b.setTag(s);
         }
-        if (b.getBackground() == null) {
+        if (s.on == on) {
             return;
         }
+        s.on = on;
         if (on) {
-            b.getBackground().mutate().setColorFilter(RED, PorterDuff.Mode.SRC_ATOP);
+            b.setBackgroundColor(RED);
             b.setTextColor(Color.WHITE);
         } else {
-            b.getBackground().mutate().clearColorFilter();
-            b.setTextColor((ColorStateList) b.getTag());
+            b.setBackground(s.bg);
+            b.setTextColor(s.text);
         }
     }
 
