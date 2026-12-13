@@ -12,6 +12,7 @@ import android.widget.TextView;
 /** Small view helpers shared by all screens (the UI is built in code, no XML layouts). */
 final class Ui {
     static final int RED = 0xFFC62828;
+    static final int BLUE = 0xFF1E88E5;
 
     private Ui() {
     }
@@ -51,6 +52,15 @@ final class Ui {
      * does, its original background is put back as is (no colour filters, which can break the normal look).
      */
     static void setDanger(Button b, boolean on) {
+        setTint(b, RED, on);
+    }
+
+    /** Blue "this one is selected" look, same mechanism as setDanger. */
+    static void setActive(Button b, boolean on) {
+        setTint(b, BLUE, on);
+    }
+
+    private static void setTint(Button b, int color, boolean on) {
         Saved s = (Saved) b.getTag();
         if (s == null) {
             if (!on) {
@@ -66,7 +76,7 @@ final class Ui {
         }
         s.on = on;
         if (on) {
-            b.setBackgroundColor(RED);
+            b.setBackgroundColor(color);
             b.setTextColor(Color.WHITE);
         } else {
             b.setBackground(s.bg);

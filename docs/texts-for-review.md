@@ -131,9 +131,9 @@
 | Блок списка | Göndəriləcək fayllar | Файлы для отправки | Files to send |
 | Пусто | Hələ heç nə seçilməyib. | Пока ничего не выбрано. | Nothing selected yet. |
 | Кнопка | Siyahıdan sil | Убрать | Remove |
-| Блок выбора | Fayl seç | Выбрать файл | Choose a file |
-| Кнопки папок | Yükləmələr / Phone / Digər… | Загрузки / Phone / Другое… | Downloads / Phone / Other… |
-| Папка пуста | Bu qovluqda fayl yoxdur (və ya giriş yoxdur). «Digər…» seçimini yoxlayın. | В этой папке файлов нет (или нет доступа). Попробуйте «Другое…». | No files in this folder (or no access). Try Other…. |
+| Блок выбора (13.12) | Fayl harada axtarılsın? | Где искать файл? | Where to look for the file? |
+| Кнопки папок (13.12, по порядку) | Telefondan qəbul edilənlər / Yükləmələr / Başqa qovluq… | Принятые с телефона / Загрузки / Другая папка… | Received from phone / Downloads / Other folder… |
+| Папка пуста | Bu qovluqda fayl yoxdur (və ya giriş yoxdur). «Başqa qovluq…» seçimini yoxlayın. | В этой папке файлов нет (или нет доступа). Попробуйте «Другая папка…». | No files in this folder (or no access). Try Other folder…. |
 | Нет системного выбора | Bu cihazda sistem fayl seçicisi yoxdur. | На этом устройстве нет системного средства выбора файлов. | This device has no system file picker. |
 | Статус (файлов нет) | Əvvəlcə aşağıdan faylları seçin, sonra telefonun kamerasını QR-koda yönəldin. | Сначала выберите файлы ниже, затем наведите камеру телефона на QR-код. | First pick files below, then point the phone camera at the QR code. |
 | Поделиться, пусто | Göndərmək üçün heç nə yoxdur: tətbiq heç bir fayl göndərmədi. | Нечего отправить: приложение не передало файл. | Nothing to send: the app did not pass a file. |
@@ -149,3 +149,5 @@
 | Нет связи | Maqnitola ilə əlaqə yoxdur. Telefonla maqnitolanın eyni şəbəkəyə qoşulduğunu yoxlayın. | Нет связи с магнитолой. Проверьте, что телефон и магнитола в одной сети. | Cannot reach the head unit. Check that the phone and the head unit are on the same network. |
 
 _Рецензия 12.12.2026 учтена: AZ №8, 10, 13, 16, 18, 19, 21, 24; RU №10, 17, 21; EN №10, 21, 23. Оставлено как в v1.0: «Paylaş», «hotspotu», EN «with the phone camera»._
+
+_Рецензия 13.12.2026 (выбор файла): все 15 строк приняты без изменений._
