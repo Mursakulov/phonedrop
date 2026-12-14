@@ -1,12 +1,10 @@
 package net.phonedrop.receiver;
 
 import android.app.Activity;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.View;
@@ -19,6 +17,9 @@ import android.widget.Toast;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
 public class DiagnosticsActivity extends Activity {
 
@@ -63,24 +64,13 @@ public class DiagnosticsActivity extends Activity {
                 refresh();
             }
         }));
-        bar.addView(btn(T.t("Копировать", "Kopyala", "Copy"), new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                copy();
-            }
-        }));
-        bar.addView(btn(T.t("Поделиться", "Paylaş", "Share"), new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                share();
-            }
-        }));
-        bar.addView(btn(T.t("Сохранить в файл", "Fayla saxla", "Save to file"), new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                saveToFile();
-            }
-        }));
+        bar.addView(btn(T.t("Сохранить в файл и отправить", "Fayla saxla və göndər", "Save to file and send"),
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        saveAndSend();
+                    }
+                }));
         // Narrow screens (phone): two rows, equal widths, so no button gets squeezed into a column of letters.
         DisplayMetrics dm = getResources().getDisplayMetrics();
         if (dm.widthPixels / dm.density < 700) {
@@ -127,40 +117,21 @@ public class DiagnosticsActivity extends Activity {
         report.setText(Diagnostics.build(this, core));
     }
 
-    private void copy() {
-        ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-        if (cm != null) {
-            cm.setPrimaryClip(ClipData.newPlainText("Phone Drop diagnostics", Diagnostics.build(this, core)));
-            Toast.makeText(this, T.t("Скопировано", "Kopyalandı", "Copied"), Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    private void share() {
-        try {
-            Intent i = new Intent(Intent.ACTION_SEND);
-            i.setType("text/plain");
-            i.putExtra(Intent.EXTRA_SUBJECT, "Phone Drop diagnostics");
-            i.putExtra(Intent.EXTRA_TEXT, Diagnostics.build(this, core));
-            startActivity(Intent.createChooser(i, "Phone Drop"));
-        } catch (Exception e) {
-            AppLog.i("share failed: " + e);
-            Toast.makeText(this, T.t("Нет приложения для отправки. Используйте кнопки «Копировать» или «Сохранить в файл».",
-                    "Paylaşmaq üçün tətbiq yoxdur. «Kopyala» və ya «Fayla saxla» düyməsindən istifadə edin.",
-                    "No app available for sharing. Use Copy or Save to file."), Toast.LENGTH_LONG).show();
-        }
-    }
-
-    private void saveToFile() {
+    /**
+     * Saves the report as a file in Download/Phone, adds it to the list of files prepared for sending and opens
+     * the send screen (QR code), so the report can be downloaded on the phone and forwarded.
+     */
+    private void saveAndSend() {
+        FileReceiverServer.Received r;
         try {
             byte[] data = Diagnostics.build(this, core).getBytes("UTF-8");
-            FileReceiverServer.Session s = core.storage.open("phonedrop-diagnostics.txt", data.length);
+            String stamp = new SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(new Date());
+            FileReceiverServer.Session s = core.storage.open("phonedrop-diagnostics-" + stamp + ".txt", data.length);
             try {
                 OutputStream o = s.out();
                 o.write(data);
                 o.flush();
-                FileReceiverServer.Received r = s.commit();
-                Toast.makeText(this, T.t("Сохранено: ", "Saxlanıldı: ", "Saved: ") + r.where,
-                        Toast.LENGTH_LONG).show();
+                r = s.commit();
             } catch (IOException e) {
                 s.abort();
                 throw e;
@@ -168,6 +139,27 @@ public class DiagnosticsActivity extends Activity {
         } catch (Exception e) {
             AppLog.i("save diagnostics failed: " + e);
             Toast.makeText(this, "Error: " + e, Toast.LENGTH_LONG).show();
+            return;
         }
+        Toast.makeText(this, T.t("Сохранено: ", "Saxlanıldı: ", "Saved: ") + r.where, Toast.LENGTH_LONG).show();
+        if (r.handle instanceof Uri) {
+            core.addUri((Uri) r.handle, r.name, "text/plain");
+        }
+        goToSend();
+    }
+
+    private void goToSend() {
+        // Opened from the send screen: just go back to it, it shows the new file in its list.
+        if (core.currentUi() instanceof SendActivity) {
+            finish();
+            return;
+        }
+        // Otherwise rebuild the screen stack as Main -> Send, so the old screens (and Diagnostics) are closed and
+        // Back from the send screen leads to the main menu. A closing old screen never stops the server that the
+        // new send screen has taken over (see Core.ownsUi).
+        Intent main = new Intent(this, MainActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        Intent send = new Intent(this, SendActivity.class);
+        startActivities(new Intent[]{main, send});
     }
 }

@@ -91,6 +91,16 @@ final class Core {
         }
     }
 
+    /** True if this screen is the one currently registered for updates (the newest screen that took over). */
+    boolean ownsUi(UiListener l) {
+        return ui == l;
+    }
+
+    /** The screen currently registered for updates, or null. */
+    UiListener currentUi() {
+        return ui;
+    }
+
     private void notifyChanged() {
         main.post(new Runnable() {
             @Override

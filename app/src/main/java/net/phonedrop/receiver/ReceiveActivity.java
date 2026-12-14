@@ -96,8 +96,11 @@ public class ReceiveActivity extends Activity implements Core.UiListener {
     @Override
     protected void onDestroy() {
         ui.removeCallbacks(tick);
+        // Only stop the server if no newer screen has taken it over meanwhile (otherwise it would be killed
+        // right after the new screen started it).
+        boolean owner = core.ownsUi(this);
         core.clearUi(this);
-        if (isFinishing()) {
+        if (isFinishing() && owner) {
             core.stop();
         }
         super.onDestroy();

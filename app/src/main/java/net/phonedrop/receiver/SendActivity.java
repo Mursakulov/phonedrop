@@ -74,11 +74,6 @@ public class SendActivity extends Activity implements Core.UiListener {
     private String shownUrl = "\u0000";
     private int qrPx = 400;
     /** 1 = Download, 2 = Download/Phone (received from the phone, the default). */
-    private int folder = 2;
-    /** True until the user picks a folder himself: an empty folder then falls through to the other one. */
-    private boolean folderAuto = true;
-    private Button quickPhone;
-    private Button quickDl;
 
     private final Runnable tick = new Runnable() {
         @Override
@@ -135,8 +130,10 @@ public class SendActivity extends Activity implements Core.UiListener {
     @Override
     protected void onDestroy() {
         ui.removeCallbacks(tick);
+        // Only the screen that still owns the server may stop it and drop the prepared files (see ReceiveActivity).
+        boolean owner = core.ownsUi(this);
         core.clearUi(this);
-        if (isFinishing()) {
+        if (isFinishing() && owner) {
             core.stop();
             core.clearOutgoing();
         }
@@ -362,25 +359,13 @@ public class SendActivity extends Activity implements Core.UiListener {
         right.addView(ph);
         LinearLayout quick = new LinearLayout(this);
         quick.setOrientation(LinearLayout.HORIZONTAL);
-        quickPhone = btn(T.t("Принятые с телефона", "Telefondan qəbul edilənlər", "Received from phone"),
+        quick.addView(btn(T.t("Принятые с телефона", "Telefondan qəbul edilənlər", "Received from phone"),
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        folder = 2;
-                        folderAuto = false;
                         rebuildPicker();
                     }
-                });
-        quick.addView(quickPhone);
-        quickDl = btn(T.t("Загрузки", "Yükləmələr", "Downloads"), new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                folder = 1;
-                folderAuto = false;
-                rebuildPicker();
-            }
-        });
-        quick.addView(quickDl);
+                }));
         quick.addView(btn(T.t("Другая папка…", "Başqa qovluq…", "Other folder…"), new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -446,22 +431,11 @@ public class SendActivity extends Activity implements Core.UiListener {
             return;
         }
         pickBox.removeAllViews();
-        TextView where = text(folder == 2 ? "Download/" + Storage.SUBDIR : "Download", 13, false);
+        TextView where = text("Download/" + Storage.SUBDIR, 13, false);
         where.setTextColor(Color.parseColor("#5b6670"));
         where.setPadding(0, dp(6), 0, dp(2));
         pickBox.addView(where);
-        List<Item> items = listFolder(folder == 2);
-        if (items.isEmpty() && folderAuto) {
-            int other = folder == 2 ? 1 : 2;
-            List<Item> alt = listFolder(other == 2);
-            if (!alt.isEmpty()) {
-                folder = other;
-                items = alt;
-                where.setText(folder == 2 ? "Download/" + Storage.SUBDIR : "Download");
-            }
-        }
-        Ui.setActive(quickPhone, folder == 2);
-        Ui.setActive(quickDl, folder == 1);
+        List<Item> items = listFolder(true);
         if (items.isEmpty()) {
             pickBox.addView(text(T.t("В этой папке файлов нет (или нет доступа). Попробуйте «Другая папка…».",
                     "Bu qovluqda fayl yoxdur (və ya giriş yoxdur). «Başqa qovluq…» seçimini yoxlayın.",
