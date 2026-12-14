@@ -2,8 +2,6 @@ package net.phonedrop.receiver;
 
 import android.Manifest;
 import android.app.Activity;
-import android.content.ActivityNotFoundException;
-import android.content.ClipData;
 import android.content.ContentUris;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -46,7 +44,6 @@ import java.util.Locale;
  */
 public class SendActivity extends Activity implements Core.UiListener {
 
-    private static final int REQ_PICK = 21;
     private static final int MAX_ITEMS = 100;
 
     /** One row of the folder list. */
@@ -387,7 +384,7 @@ public class SendActivity extends Activity implements Core.UiListener {
         quick.addView(btn(T.t("Другая папка…", "Başqa qovluq…", "Other folder…"), new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                openSystemPicker();
+                startActivity(new Intent(SendActivity.this, BrowseActivity.class));
             }
         }));
         right.addView(quick);
@@ -572,40 +569,6 @@ public class SendActivity extends Activity implements Core.UiListener {
             }
         }
         return out;
-    }
-
-    private void openSystemPicker() {
-        try {
-            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-            i.setType("*/*");
-            i.addCategory(Intent.CATEGORY_OPENABLE);
-            i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
-            startActivityForResult(i, REQ_PICK);
-        } catch (ActivityNotFoundException e) {
-            AppLog.i("no system file picker: " + e);
-            Toast.makeText(this, T.t("На этом устройстве нет системного средства выбора файлов.",
-                    "Bu cihazda sistem fayl seçicisi yoxdur.",
-                    "This device has no system file picker."), Toast.LENGTH_LONG).show();
-        }
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode != REQ_PICK || resultCode != RESULT_OK || data == null) {
-            return;
-        }
-        ClipData cd = data.getClipData();
-        if (cd != null) {
-            for (int i = 0; i < cd.getItemCount(); i++) {
-                Uri u = cd.getItemAt(i).getUri();
-                if (u != null) {
-                    core.addUri(u, "file", null);
-                }
-            }
-        } else if (data.getData() != null) {
-            core.addUri(data.getData(), "file", null);
-        }
     }
 
     // ------------------------------------------------------------------ status

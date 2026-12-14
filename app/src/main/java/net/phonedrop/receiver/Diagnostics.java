@@ -2,7 +2,10 @@ package net.phonedrop.receiver;
 
 import android.Manifest;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Build;
@@ -75,6 +78,9 @@ final class Diagnostics {
             boolean g = ctx.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
                     == PackageManager.PERMISSION_GRANTED;
             sb.append("WRITE_EXTERNAL_STORAGE granted: ").append(g).append('\n');
+            boolean r = ctx.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE)
+                    == PackageManager.PERMISSION_GRANTED;
+            sb.append("READ_EXTERNAL_STORAGE granted: ").append(r).append('\n');
         } else {
             sb.append("WRITE_EXTERNAL_STORAGE: granted at install (SDK < 23)\n");
         }
@@ -98,6 +104,35 @@ final class Diagnostics {
         File ext = ctx.getExternalFilesDir(null);
         sb.append("App external dir: ").append(ext == null ? "null" : ext.getPath()).append('\n');
 
+        sb.append("\n-- File picker / volumes --\n");
+        appendResolvers(sb, ctx, "ACTION_OPEN_DOCUMENT", new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .setType("*/*").addCategory(Intent.CATEGORY_OPENABLE));
+        appendResolvers(sb, ctx, "ACTION_GET_CONTENT", new Intent(Intent.ACTION_GET_CONTENT)
+                .setType("*/*").addCategory(Intent.CATEGORY_OPENABLE));
+        File prim = Environment.getExternalStorageDirectory();
+        sb.append("Primary storage: ").append(prim == null ? "null" : prim.getPath())
+                .append(prim != null ? " canRead=" + prim.canRead() : "").append('\n');
+        List<File> vols = BrowseActivity.externalVolumes(ctx);
+        sb.append("Other volumes: ").append(vols.size()).append('\n');
+        for (File v : vols) {
+            sb.append("  ").append(v.getPath()).append(" canRead=").append(v.canRead()).append('\n');
+        }
+        File[] st = null;
+        try {
+            st = new File("/storage").listFiles();
+        } catch (SecurityException e) {
+            sb.append("/storage: ").append(e).append('\n');
+        }
+        sb.append("/storage entries: ");
+        if (st == null) {
+            sb.append("not listable");
+        } else {
+            for (int i = 0; i < st.length; i++) {
+                sb.append(i > 0 ? ", " : "").append(st[i].getName()).append(st[i].canRead() ? "" : " (no read)");
+            }
+        }
+        sb.append('\n');
+
         sb.append("\n-- Received files (").append(core.snapshot().size()).append(") --\n");
         for (FileReceiverServer.Received r : core.snapshot()) {
             sb.append(r.where).append("  ").append(r.size).append(" B\n");
@@ -112,6 +147,25 @@ final class Diagnostics {
         sb.append("\n-- Log --\n");
         sb.append(AppLog.dump(150));
         return sb.toString();
+    }
+
+    /** Which apps answer a "pick a file" request on this device (the head unit may have none that works). */
+    private static void appendResolvers(StringBuilder sb, Context ctx, String label, Intent intent) {
+        sb.append(label).append(" handlers: ");
+        try {
+            List<ResolveInfo> l = ctx.getPackageManager().queryIntentActivities(intent, 0);
+            if (l == null || l.isEmpty()) {
+                sb.append("none");
+            } else {
+                for (int i = 0; i < l.size(); i++) {
+                    ActivityInfo ai = l.get(i).activityInfo;
+                    sb.append(i > 0 ? "; " : "").append(ai.packageName).append('/').append(ai.name);
+                }
+            }
+        } catch (RuntimeException e) {
+            sb.append("error ").append(e);
+        }
+        sb.append('\n');
     }
 
     private static String versionName(Context ctx) {

@@ -151,3 +151,25 @@
 _Рецензия 12.12.2026 учтена: AZ №8, 10, 13, 16, 18, 19, 21, 24; RU №10, 17, 21; EN №10, 21, 23. Оставлено как в v1.0: «Paylaş», «hotspotu», EN «with the phone camera»._
 
 _Рецензия 13.12.2026 (выбор файла): все 15 строк приняты без изменений._
+
+### Встроенный обзор папок (14.12.2026, рецензия получена, все 4 правки приняты)
+
+| Где | AZ | RU | EN |
+|---|---|---|---|
+| Заголовок экрана | Başqa qovluq | Другая папка | Other folder |
+| Кнопка в шапке | Geri | Назад | Back |
+| Кнопка в шапке | Yuxarı | Вверх | Up |
+| Кнопка в шапке (закрыть обзор) | Hazır | Готово | Done |
+| Быстрый переход | Cihaz yaddaşı | Память устройства | Device storage |
+| Быстрый переход | Yükləmələr | Загрузки | Downloads |
+| Быстрый переход | Xarici yaddaş | Внешний накопитель | External storage |
+| Подсказка | Faylın üzərinə toxunun, o, göndəriləcək fayllar siyahısına əlavə olunacaq. | Нажмите на файл, он добавится в список для отправки. | Tap a file to add it to the send list. |
+| Пометка у файла | Əlavə edilib | Добавлен | Added |
+| Пустая папка | Bu qovluq boşdur. | Папка пуста. | This folder is empty. |
+| Папка не читается | Bu qovluğu oxumaq mümkün deyil. | Не удаётся прочитать эту папку. | This folder cannot be read. |
+| Нужно разрешение | Fayllara baxmaq üçün icazə lazımdır. | Для просмотра файлов нужно разрешение. | Permission required to browse files. |
+| Кнопка разрешения | İcazə ver | Разрешить | Allow |
+| Разрешение отклонено | İcazə verilməyib. Fayllar göstərilə bilməz. | Разрешение не выдано. Файлы показать нельзя. | Permission denied. Files cannot be shown. |
+| Кнопка системного окна (только Android 10+) | Sistem fayl seçicisi… | Системный выбор… | System picker… |
+
+_Рецензия 14.12.2026: AZ «Hazır» вместо «Hazırdır» (кнопка-команда; на странице телефона «Hazırdır» остаётся статусом), AZ подсказка с «Faylın üzərinə toxunun, o, …», AZ «Sistem fayl seçicisi…» (совпадает с существующим сообщением «Bu cihazda sistem fayl seçicisi yoxdur»), EN «Permission required to browse files.» Необязательная правка RU («требуется») не применена._
