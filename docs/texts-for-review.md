@@ -181,3 +181,11 @@ _Рецензия 14.12.2026: AZ «Hazır» вместо «Hazırdır» (кно�
 | Кнопка (вместо «Fayla saxla» / «Сохранить в файл» / «Save to file») | Fayla saxla və göndər | Сохранить в файл и отправить | Save to file and send |
 
 Кнопки «Kopyala»/«Paylaş» (Копировать/Поделиться) убраны. «Geri», «Yenilə» без изменений. Сообщение «Saxlanıldı:» без изменений. Кнопка «Yükləmələr» на экране отправки убрана (текст остаётся в обзоре папок).
+
+### Страница телефона: подсказка, где искать файл (14.12.2026) — рецензия получена, одна правка принята
+
+| | AZ | RU | EN |
+|---|---|---|---|
+| Подсказка под пояснением | Yüklədikdən sonra: Chrome menyusu ⋮ → «Endirmələr». Lazım olan fayl siyahıda birinci olacaq. | После скачивания: меню Chrome ⋮ → «Скачанные файлы». Нужный файл будет первым в списке. | After downloading: Chrome menu ⋮ → Downloads. Your file will be first in the list. |
+
+_Рецензия 14.12.2026: AZ «Endirmələr» — название пункта меню в азербайджанском Chrome (подтверждено; независимо — страница Brave на азербайджанском тоже пишет «Chrome endirmələri»), AZ последняя фраза «siyahıda birinci olacaq» вместо «siyahının əvvəlində olacaq». Фраза «…yükləmələr qovluğunda…» из v1.0 остаётся без изменений: «yükləmələr qovluğu» — папка, «Endirmələr» — название пункта меню; возможное неудобство от двух слов принято (решение Ceyhun 14.12.2026), вернуться при общей редактуре терминологии._

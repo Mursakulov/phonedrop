@@ -26,6 +26,7 @@
 <div class="wrap">
   <h1 id="title"></h1>
   <p class="muted" id="sub"></p>
+  <p class="muted" id="hint"></p>
   <div id="list"></div>
   <div id="empty" class="empty" hidden></div>
   <div class="lang"><a href="#" data-l="az">AZ</a><a href="#" data-l="ru">RU</a><a href="#" data-l="en">EN</a></div>
@@ -41,6 +42,7 @@
     ru: {
       title: 'Файлы с магнитолы',
       sub: 'Нажмите «Скачать» у нужного файла. Он сохранится в папку загрузок браузера телефона.',
+      hint: 'После скачивания: меню Chrome ⋮ → «Скачанные файлы». Нужный файл будет первым в списке.',
       get: 'Скачать',
       empty: 'Пока нет файлов. Выберите их на экране магнитолы — список обновится сам.',
       lost: 'Нет связи с магнитолой. Проверьте, что телефон и магнитола в одной сети.'
@@ -48,6 +50,7 @@
     az: {
       title: 'Maqnitoladan fayllar',
       sub: 'Lazım olan faylın yanında «Yüklə» düyməsini basın. Fayl telefonun brauzerindəki yükləmələr qovluğunda saxlanılacaq.',
+      hint: 'Yüklədikdən sonra: Chrome menyusu ⋮ → «Endirmələr». Lazım olan fayl siyahıda birinci olacaq.',
       get: 'Yüklə',
       empty: 'Hələ fayl yoxdur. Onları maqnitolanın ekranında seçin — siyahı özü yenilənəcək.',
       lost: 'Maqnitola ilə əlaqə yoxdur. Telefonla maqnitolanın eyni şəbəkəyə qoşulduğunu yoxlayın.'
@@ -55,6 +58,7 @@
     en: {
       title: 'Files from the head unit',
       sub: 'Tap Download next to the file you need. It will be saved to your phone browser\'s Downloads folder.',
+      hint: 'After downloading: Chrome menu ⋮ → Downloads. Your file will be first in the list.',
       get: 'Download',
       empty: 'No files yet. Pick them on the head unit screen — the list will update automatically.',
       lost: 'Cannot reach the head unit. Check that the phone and the head unit are on the same network.'
@@ -84,6 +88,7 @@
     document.documentElement.lang = lang;
     $('title').textContent = T.title;
     $('sub').textContent = T.sub;
+    $('hint').textContent = T.hint;
     var list = $('list');
     list.innerHTML = '';
     for (var i = 0; i < files.length; i++) {
