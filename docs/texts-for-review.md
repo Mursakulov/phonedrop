@@ -190,12 +190,12 @@ _Рецензия 14.12.2026: AZ «Hazır» вместо «Hazırdır» (кно�
 
 _Рецензия 14.12.2026: AZ «Endirmələr» — название пункта меню в азербайджанском Chrome (подтверждено; независимо — страница Brave на азербайджанском тоже пишет «Chrome endirmələri»), AZ последняя фраза «siyahıda birinci olacaq» вместо «siyahının əvvəlində olacaq». Фраза «…yükləmələr qovluğunda…» из v1.0 остаётся без изменений: «yükləmələr qovluğu» — папка, «Endirmələr» — название пункта меню; возможное неудобство от двух слов принято (решение Ceyhun 14.12.2026), вернуться при общей редактуре терминологии._
 
-### Страница телефона: новая подсказка (16.12.2026) **[НОВОЕ]**
+### Страница телефона: новая подсказка (16.12.2026) — рецензия получена, одна правка принята
 
 Причина замены: прежний текст отправлял в список загрузок Chrome, откуда файл нельзя ни скопировать, ни переместить — подсказка не несла пользы. Новая ведёт в файловый менеджер телефона.
 
 | | AZ | RU | EN |
 |---|---|---|---|
-| Подсказка под пояснением | Yükləndikdən sonra fayl telefonun «Yükləmələr» (Download) qovluğunda olur. «Fayllar» tətbiqini açın → «Yükləmələr»: orada onu kopyalaya, köçürə və göndərə bilərsiniz. | После скачивания файл лежит в папке «Загрузки» (Download) телефона. Откройте приложение «Файлы» → «Загрузки»: там его можно копировать, перемещать и отправлять. | After downloading, the file is in your phone's Download folder. Open the Files app → Downloads: there you can copy, move, and share it. |
+| Подсказка под пояснением | Yükləndikdən sonra fayl telefonun «Yükləmələr» (Download) qovluğunda olur. «Fayllar» tətbiqini açın → «Yükləmələr»: burada faylı kopyalaya, köçürə və göndərə bilərsiniz. | После скачивания файл лежит в папке «Загрузки» (Download) телефона. Откройте приложение «Файлы» → «Загрузки»: там его можно копировать, перемещать и отправлять. | After downloading, the file is in your phone's Download folder. Open the Files app → Downloads: there you can copy, move, and share it. |
 
-RU утверждён Ceyhun'ом (16.12.2026). AZ и EN — черновой перевод, носителем ещё не проверен.
+_Рецензия 16.12.2026: текст в целом понятный, практичный, не выглядит дословным переводом с русского. Первая фраза («…qovluğunda olur») грамматически верна, оставлена без изменений. Во второй части «orada onu» → «burada faylı» (повтор существительного вместо местоимения воспринимается легче). RU и EN признаны рецензентом хорошими без изменений (хотя рецензия рассчитана на AZ)._ Утверждён (RU/AZ/EN).
